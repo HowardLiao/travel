@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Veeam be:Connected 阿里山英迪格｜日光流轉互動行前指南</title>
+  <meta name="description" content="2026/12/04–12/05 Veeam be:Connected Executive Roundtable 阿里山英迪格酒店互動行前準備手冊（報到編號 A0007）" />
+  <meta property="og:title" content="Veeam be:Connected 阿里山英迪格｜互動行前指南" />
+  <meta property="og:description" content="2026/12/04–12/05 阿里山英迪格酒店・即時日光流轉、互動雙日行程、海拔穿搭模擬與打包檢核。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --font-sans: "PingFang TC", "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Dynamic Daylight CSS Variables (updated live by Solar Engine) */
+      --sun-x: 24%;
+      --sun-y: 34%;
+      --sun-angle: -28deg;
+      --sun-glow: rgba(251, 191, 36, 0.32);
+      --sky-top: #0c1936;
+      --sky-mid: #1e3a5f;
+      --sky-low: #c96a38;
+      --sky-horizon: #f6b76b;
+
+      /* Theme Surface Tokens (default: Daylight Adaptive Dark/Glass) */
+      --bg: #070d1b;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-solid: #0f172a;
+      --bg-sub: rgba(22, 32, 54, 0.78);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(251, 191, 36, 0.42);
+      --text: #f8fafc;
+      --muted: #b0c2d9;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --accent-3: #10b981;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.5);
+      --badge-text: #090d16;
+      --glass-blur: blur(18px);
+      --shadow-lg: 0 22px 54px -18px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Daylight Light Phase (Midday / Morning) */
+    [data-theme="daylight"][data-phase="bright"] {
+      --bg: #eef4fb;
+      --bg-card: rgba(255, 255, 255, 0.80);
+      --bg-card-solid: #ffffff;
+      --bg-sub: rgba(248, 250, 252, 0.86);
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(217, 119, 6, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --accent-2: #0284c7;
+      --accent-3: #059669;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --warn-bg: rgba(254, 243, 199, 0.85);
+      --warn-border: rgba(217, 119, 6, 0.45);
+      --badge-text: #ffffff;
+      --shadow-lg: 0 20px 44px -18px rgba(15, 23, 42, 0.16);
+    }
+
+    /* 1. Deep Obsidian */
+    [data-theme="obsidian"] {
+      --bg: #020617;
+      --bg-card: rgba(15, 23, 42, 0.84);
+      --bg-card-solid: #0f172a;
+      --bg-sub: rgba(22, 32, 54, 0.86);
+      --border: rgba(148, 163, 184, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.48);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --accent-3: #10b981;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --badge-text: #020617;
+    }
+
+    /* 2. Milan Warm Amber */
+    [data-theme="milan"] {
+      --bg: #fdfbf7;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #ffffff;
+      --bg-sub: rgba(250, 246, 240, 0.92);
+      --border: rgba(168, 50, 18, 0.16);
+      --border-strong: rgba(222, 88, 20, 0.48);
+      --text: #2d3748;
+      --muted: #64748b;
+      --accent: #a83212;
+      --accent-2: #de5814;
+      --accent-3: #d97706;
+      --accent-soft: rgba(222, 88, 20, 0.11);
+      --warn-bg: #fffbeb;
+      --warn-border: #fdba74;
+      --badge-text: #ffffff;
+      --shadow-lg: 0 20px 44px -18px rgba(120, 53, 15, 0.14);
+    }
+
+    /* 3. Egyptian Pharaoh */
+    [data-theme="pharaoh"] {
+      --bg: #fffdf9;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-card-solid: #fffdf9;
+      --bg-sub: rgba(251, 232, 215, 0.72);
+      --border: rgba(217, 139, 25, 0.35);
+      --border-strong: #d98b19;
+      --text: #222222;
+      --muted: #5c534a;
+      --accent: #e87524;
+      --accent-2: #b6532d;
+      --accent-3: #d98b19;
+      --accent-soft: rgba(232, 117, 36, 0.12);
+      --warn-bg: #fff8eb;
+      --warn-border: #d98b19;
+      --badge-text: #ffffff;
+      --shadow-lg: 0 20px 44px -18px rgba(182, 83, 45, 0.15);
+    }
+
+    /* 4. Gustav Klimt */
+    [data-theme="klimt"] {
+      --bg: #161326;
+      --bg-card: rgba(31, 27, 54, 0.84);
+      --bg-card-solid: #1f1b36;
+      --bg-sub: rgba(42, 36, 71, 0.88);
+      --border: rgba(245, 158, 11, 0.34);
+      --border-strong: rgba(251, 191, 36, 0.65);
+      --text: #fef9e7;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-2: #fbbf24;
+      --accent-3: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.55);
+      --badge-text: #161326;
+    }
+
+    /* 5. Mika Ninagawa */
+    [data-theme="ninagawa"] {
+      --bg: #14081a;
+      --bg-card: rgba(33, 14, 43, 0.84);
+      --bg-card-solid: #210e2b;
+      --bg-sub: rgba(45, 19, 58, 0.88);
+      --border: rgba(244, 63, 94, 0.34);
+      --border-strong: rgba(6, 182, 212, 0.55);
+      --text: #fff1f5;
+      --muted: #e2c6d8;
+      --accent: #f43f5e;
+      --accent-2: #06b6d4;
+      --accent-3: #ec4899;
+      --accent-soft: rgba(244, 63, 94, 0.16);
+      --warn-bg: rgba(6, 182, 212, 0.15);
+      --warn-border: rgba(6, 182, 212, 0.45);
+      --badge-text: #ffffff;
+    }
+
+    /* 6. Joan Miró */
+    [data-theme="miro"] {
+      --bg: #faf6f0;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --bg-card-solid: #ffffff;
+      --bg-sub: rgba(243, 237, 227, 0.92);
+      --border: rgba(28, 25, 23, 0.22);
+      --border-strong: #1c1917;
+      --text: #111111;
+      --muted: #525252;
+      --accent: #dc2626;
+      --accent-2: #2563eb;
+      --accent-3: #d97706;
+      --accent-soft: rgba(220, 38, 38, 0.10);
+      --warn-bg: #fefce8;
+      --warn-border: #111111;
+      --badge-text: #ffffff;
+      --shadow-lg: 0 18px 36px -18px rgba(0, 0, 0, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      transition: background 0.7s var(--ease), color 0.45s var(--ease);
+    }
+    .hero-grid > *, .timeline-grid > *, .elev-grid > *, .dual-grid > *, .contact-grid > *, .vip-cell {
+      min-width: 0;
+    }
+
+    /* ========== LIVING DAYLIGHT BACKDROP ========== */
+    .sky-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-low) 82%, var(--sky-horizon) 100%);
+      transition: opacity 0.6s var(--ease);
+    }
+    [data-theme="obsidian"] .sky-stage { opacity: 0.36; }
+    [data-theme="milan"] .sky-stage,
+    [data-theme="pharaoh"] .sky-stage,
+    [data-theme="miro"] .sky-stage { opacity: 0.24; }
+    [data-theme="klimt"] .sky-stage,
+    [data-theme="ninagawa"] .sky-stage { opacity: 0.38; }
+
+    #skyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Volumetric Sunlight Rays */
+    .sun-rays {
+      position: absolute;
+      left: var(--sun-x);
+      top: var(--sun-y);
+      width: 140vmax;
+      height: 140vmax;
+      transform: translate(-50%, -50%) rotate(var(--sun-angle));
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--sun-glow) 10deg,
+        transparent 24deg,
+        transparent 52deg,
+        var(--sun-glow) 64deg,
+        transparent 80deg,
+        transparent 130deg,
+        var(--sun-glow) 144deg,
+        transparent 162deg,
+        transparent 220deg,
+        var(--sun-glow) 232deg,
+        transparent 250deg,
+        transparent 310deg,
+        var(--sun-glow) 324deg,
+        transparent 345deg
+      );
+      filter: blur(26px);
+      opacity: 0.55;
+      animation: raySpin 64s linear infinite;
+      transition: opacity 0.7s var(--ease);
+    }
+    @keyframes raySpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Interactive Cursor Sunlight Halo */
+    .cursor-halo {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle, var(--sun-glow) 0%, transparent 68%);
+      transform: translate(-50%, -50%);
+      opacity: 0.55;
+      transition: opacity 0.4s ease;
+      will-change: left, top;
+    }
+
+    /* ========== TOP NAVIGATION & SOLAR BAR ========== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      background: color-mix(in srgb, var(--bg-card-solid) 72%, transparent);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, var(--accent));
+      box-shadow: 0 0 14px var(--accent);
+      animation: pulseSun 2.8s ease-in-out infinite;
+    }
+    @keyframes pulseSun {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.85; }
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.2s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .theme-select, .btn-pill {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text);
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s var(--ease);
+    }
+    .theme-select:hover, .btn-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-pill.primary {
+      background: var(--accent);
+      color: var(--badge-text);
+      border-color: transparent;
+    }
+    .btn-pill.active-mode {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ========== CONTAINER & GLASS CARDS ========== */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 20px 100px;
+    }
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), background 0.5s var(--ease);
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), var(--sun-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .card:hover::before { opacity: 0.26; }
+    .card:hover { border-color: var(--border-strong); }
+
+    /* ========== SOLAR OBSERVATORY HERO ========== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 360px;
+    }
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .pill.cool {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-2);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .pill.live {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-3);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .hero-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.16;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .hero-title .grad-text {
+      background: linear-gradient(95deg, var(--accent) 0%, #fde047 52%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    [data-phase="bright"] .hero-title .grad-text,
+    [data-theme="milan"] .hero-title .grad-text,
+    [data-theme="pharaoh"] .hero-title .grad-text,
+    [data-theme="miro"] .hero-title .grad-text {
+      background: linear-gradient(95deg, var(--accent) 0%, #ea580c 55%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 62ch;
+    }
+
+    /* VIP Boarding Pass Strip */
+    .vip-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+    }
+    .vip-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .vip-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .vip-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vip-val.code {
+      color: var(--accent);
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    /* Countdown Bar */
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .cd-boxes {
+      display: flex;
+      gap: 8px;
+    }
+    .cd-box {
+      min-width: 58px;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .cd-num {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-unit {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* ========== SOLAR ARC INTERACTIVE WIDGET ========== */
+    .solar-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .solar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .solar-clock {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .solar-phase-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .solar-arc-wrap {
+      position: relative;
+      width: 100%;
+      height: 158px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 54%, var(--sky-low) 86%, var(--sky-horizon) 100%);
+      cursor: ew-resize;
+      user-select: none;
+    }
+    .solar-arc-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .solar-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .solar-metric {
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .solar-metric .k {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .solar-metric .v {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Daylight Scrubber Controls */
+    .solar-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="range"].solar-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e3a8a 0%, #f97316 14%, #facc15 36%, #38bdf8 55%, #fb923c 78%, #1e1b4b 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].solar-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fffbeb;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      cursor: grab;
+    }
+    .preset-chips {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .preset-chip {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      text-align: center;
+    }
+    .preset-chip:hover, .preset-chip.active {
+      background: var(--accent);
+      color: var(--badge-text);
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    /* ========== SECTION HEADERS ========== */
+    .section {
+      margin-top: 28px;
+      scroll-margin-top: 76px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sec-num {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .sec-title {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sec-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* ========== INTERACTIVE TIMELINE & TRACKS ========== */
+    .tab-bar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--badge-text);
+      box-shadow: 0 6px 16px -6px var(--accent);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 18px;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 15px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .tl-item:hover {
+      transform: translateX(4px);
+      border-color: var(--accent);
+    }
+    .tl-item.active-stop {
+      background: color-mix(in srgb, var(--accent-soft) 95%, var(--bg-sub));
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px -14px var(--accent);
+    }
+    .tl-time {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+    .tl-day-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--muted);
+    }
+    .tl-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .tl-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tl-sun-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .tl-detail {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: var(--text);
+      display: none;
+    }
+    .tl-item.active-stop .tl-detail { display: block; animation: fadeIn 0.28s var(--ease); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Track Switcher inside Day 1 Afternoon */
+    .track-switch {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+    .track-pill {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .track-pill.active {
+      background: var(--accent-2);
+      color: #04101d;
+      border-color: transparent;
+    }
+
+    /* Official Visual Gallery Side Panel */
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .zoom-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      cursor: zoom-in;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .zoom-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .zoom-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+    .zoom-cap {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ========== ELEVATION + CLIMATE + OUTFIT SIMULATOR ========== */
+    .elev-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+    }
+    .elev-svg-box {
+      border-radius: var(--radius-lg);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    .elev-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .elev-btn {
+      font-family: inherit;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .elev-btn:hover, .elev-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .elev-btn .el-name { font-size: 13px; font-weight: 800; display: block; }
+    .elev-btn .el-alt { font-size: 11.5px; color: var(--accent); font-weight: 800; }
+
+    .outfit-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .layer-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: all 0.25s var(--ease);
+    }
+    .layer-card.lit {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .layer-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ========== LIVE FACILITY RADAR + THSR CALCULATOR ========== */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .facility-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .fac-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.25s var(--ease);
+    }
+    .fac-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .fac-status.open { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+    .fac-status.soon { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+    .fac-status.closed { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+    .fac-name { font-size: 15px; font-weight: 800; }
+    .fac-hours { font-size: 12.5px; color: var(--muted); }
+
+    /* THSR Calculator */
+    .station-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .station-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .station-btn.active {
+      background: var(--accent);
+      color: var(--badge-text);
+      border-color: transparent;
+    }
+    .thsr-result {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .thsr-stat .k { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .thsr-stat .v { font-size: 18px; font-weight: 900; color: var(--accent); margin-top: 2px; }
+    .thsr-note {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ========== SMART PACKING CHECKLIST ========== */
+    .pack-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .pack-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      color: var(--badge-text);
+      border-color: transparent;
+    }
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      user-select: none;
+    }
+    .pack-item:hover { border-color: var(--accent); }
+    .pack-item.checked {
+      opacity: 0.62;
+      background: color-mix(in srgb, var(--accent-3) 10%, var(--bg-sub));
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .pack-item.checked .pack-name { text-decoration: line-through; }
+    .pack-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--badge-text);
+      transition: all 0.2s var(--ease);
+    }
+    .pack-item.checked .pack-box {
+      background: var(--accent-3);
+      border-color: var(--accent-3);
+      color: #ffffff;
+    }
+    .pack-name { font-size: 14px; font-weight: 800; }
+    .pack-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pack-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+      background: var(--warn-bg);
+      color: var(--accent);
+    }
+    .add-custom-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .add-custom-row input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text);
+      outline: none;
+    }
+    .add-custom-row input:focus { border-color: var(--accent); }
+
+    /* ========== CONTACTS & QUICK ACTIONS ========== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .contact-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contact-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* ========== FLOATING ACTION BAR & MODALS ========== */
+    .fab-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fab-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-solid);
+      color: var(--text);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s var(--ease);
+    }
+    .fab-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .fab-btn.accent {
+      background: var(--accent);
+      color: var(--badge-text);
+      border-color: transparent;
+    }
+
+    /* Modal / Lightbox / Fullscreen Check-in Pass */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; animation: fadeIn 0.22s ease; }
+    .modal-box {
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      position: relative;
+      text-align: center;
+    }
+    .modal-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+    .pass-code-huge {
+      font-size: clamp(64px, 14vw, 118px);
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      line-height: 1.05;
+      margin: 14px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-card-solid);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: all 0.25s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-bottom: 20px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 960px) {
+      .hero-grid, .timeline-grid, .elev-grid, .dual-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .vip-strip { grid-template-columns: repeat(2, 1fr); }
+      .elev-nodes { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 8px 12px; gap: 8px; }
+      .topbar-actions { width: 100%; gap: 6px; }
+      .theme-select { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+      .container { padding: 14px 12px 92px; }
+      .card { padding: 16px; border-radius: 18px; max-width: 100%; }
+      .vip-strip { grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+      .vip-val { font-size: 14px; word-break: break-word; }
+      .solar-header { flex-wrap: wrap; align-items: center; }
+      .tab-bar { width: 100%; justify-content: space-between; }
+      .tab-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 12px; }
+      .tl-item { grid-template-columns: 74px 1fr; gap: 10px; padding: 12px; }
+      .tl-sun-badge { grid-column: 1 / -1; width: fit-content; }
+      .preset-chips { grid-template-columns: repeat(3, 1fr); }
+      .facility-list, .thsr-result { grid-template-columns: 1fr; }
+      .add-custom-row { flex-wrap: wrap; }
+      .add-custom-row input { flex: 1 1 100%; }
+      .fab-dock { right: 10px; bottom: 10px; }
+      .fab-btn { padding: 8px 12px; font-size: 12px; }
+    }
+
+    /* Print */
+    @media print {
+      .sky-stage, .cursor-halo, .topbar, .fab-dock, .solar-controls, .add-custom-row { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .card { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+      .tl-detail { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LIVING ALISHAN DAYLIGHT BACKDROP -->
+  <div class="sky-stage" aria-hidden="true">
+    <canvas id="skyCanvas"></canvas>
+    <div class="sun-rays" id="sunRays"></div>
+  </div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Veeam × 阿里山英迪格</span>
+      </div>
+      <nav class="nav-links" aria-label="章節導覽">
+        <a href="#itinerary">互動行程</a>
+        <a href="#altitude">海拔穿搭</a>
+        <a href="#facilities">飯店設施</a>
+        <a href="#packing">打包檢核</a>
+        <a href="#contacts">聯絡窗口</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn-pill active-mode" id="btnFlowToggle" title="開啟或暫停日光自動流動">☀️ 日光流動中</button>
+        <button class="btn-pill" id="btnScrollSync" title="隨頁面捲動推移阿里山天光">↕ 捲動光影</button>
+        <select class="theme-select" id="themeSelect" aria-label="主題切換">
+          <option value="daylight">🌅 日光自適應 (預設)</option>
+          <option value="obsidian">🌑 Deep Obsidian 曜石黑</option>
+          <option value="milan">🏛️ Milan Warm Amber 米蘭暖琥珀</option>
+          <option value="pharaoh">☀️ Egyptian Pharaoh 埃及法老</option>
+          <option value="klimt">✨ Gustav Klimt 克林姆金</option>
+          <option value="ninagawa">🌺 Mika Ninagawa 蜷川實花</option>
+          <option value="miro">🎨 Joan Miró 米羅</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO + LIVING SOLAR OBSERVATORY -->
+    <section class="hero-grid">
+      <div class="card hero-main">
+        <div>
+          <div class="eyebrow-row">
+            <span class="pill">Veeam be:Connected Executive Roundtable</span>
+            <span class="pill cool">2026/12/04 (五) – 12/05 (六)</span>
+            <span class="pill live">阿里山英迪格酒店 · 海拔 1,280m</span>
+          </div>
+          <h1 class="hero-title" style="margin-top: 14px;">
+            雲海與曙光之間的<br />
+            <span class="grad-text">阿里山日光流轉行前指南</span>
+          </h1>
+          <p class="hero-sub" style="margin-top: 10px;">
+            拖動右側日光滑桿、或點擊任一行程節點，即刻預覽阿里山從 05:30 玉山破曉、正午嘉義晴空、17:15 頂樓日落雲海到 21:00 高山星夜的光影變化、氣溫穿搭與設施即時狀態。
+          </p>
+        </div>
+
+        <div class="vip-strip">
+          <div class="vip-cell">
+            <span class="vip-label">貴賓姓名</span>
+            <span class="vip-val">廖倫豪 博士</span>
+          </div>
+          <div class="vip-cell">
+            <span class="vip-label">報到編號 (點擊複製)</span>
+            <span class="vip-val code" id="copyCodeBtn" title="點擊複製 A0007">A0007</span>
+          </div>
+          <div class="vip-cell">
+            <span class="vip-label">Day 1 集合時間</span>
+            <span class="vip-val">12/04 · 10:45 AM</span>
+          </div>
+          <div class="vip-cell">
+            <span class="vip-label">集合地點</span>
+            <span class="vip-val">高鐵嘉義站 1F 出口 2</span>
+          </div>
+        </div>
+
+        <div class="countdown-row">
+          <div>
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">距離高鐵嘉義站集合報到</div>
+            <div style="font-size:13.5px;font-weight:800;margin-top:2px;">1F 大廳出口 2 旅客服務中心旁（手持活動手舉牌）</div>
+          </div>
+          <div class="cd-boxes" id="countdownBoxes" aria-live="polite">
+            <div class="cd-box"><span class="cd-num" id="cdD">--</span><span class="cd-unit">天</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdH">--</span><span class="cd-unit">時</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdM">--</span><span class="cd-unit">分</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdS">--</span><span class="cd-unit">秒</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOLAR OBSERVATORY CONTROLLER -->
+      <div class="card solar-panel" aria-label="阿里山日光流轉控制器">
+        <div class="solar-header">
+          <div>
+            <div class="solar-clock" id="solarClock">06:10</div>
+            <div class="solar-phase-name" id="solarPhaseName">🌅 黎明破曉 · 玉山曙光初露</div>
+          </div>
+          <button class="btn-pill primary" id="btnShowPass">🎫 大字報到證</button>
+        </div>
+
+        <!-- Interactive Draggable Solar Arc SVG -->
+        <div class="solar-arc-wrap" id="solarArcWrap" title="左右拖曳即時移動太陽位置">
+          <svg class="solar-arc-svg" viewBox="0 0 420 160" preserveAspectRatio="none">
+            <defs>
+              <radialGradient id="sunOrbGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fffbeb" />
+                <stop offset="45%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e293b" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#020617" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="mtnFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#020617" stop-opacity="0.98" />
+              </linearGradient>
+            </defs>
+            <!-- Dashed Solar Path -->
+            <path d="M 28 134 Q 210 -6 392 134" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 5" />
+            <!-- Glowing Sun Orb -->
+            <g id="svgSunGroup" transform="translate(80, 96)">
+              <circle r="30" fill="url(#sunOrbGrad)" opacity="0.85" />
+              <circle r="10" fill="#fffbeb" id="svgSunCore" />
+            </g>
+            <!-- Distant Yushan / Alishan Ridge -->
+            <path d="M0,130 L45,108 L95,120 L158,92 L225,114 L290,86 L355,112 L420,98 L420,160 L0,160 Z" fill="url(#mtnBack)" />
+            <!-- Sea of Clouds Ribbon -->
+            <path id="svgCloudRibbon" d="M-20,130 Q70,118 150,129 T310,126 T450,130 L450,160 L-20,160 Z" fill="rgba(255,255,255,0.20)" />
+            <!-- Foreground Indigo Ridge -->
+            <path d="M0,142 L68,125 L140,138 L215,122 L305,138 L372,126 L420,136 L420,160 L0,160 Z" fill="url(#mtnFront)" />
+            <text x="14" y="152" fill="rgba(255,255,255,0.72)" font-size="10" font-weight="700">東 · 玉山日出</text>
+            <text x="342" y="152" fill="rgba(255,255,255,0.72)" font-size="10" font-weight="700">西 · 雲海日落</text>
+          </svg>
+        </div>
+
+        <div class="solar-metrics">
+          <div class="solar-metric">
+            <div class="k">推估氣溫</div>
+            <div class="v" id="solarTemp">10°C</div>
+          </div>
+          <div class="solar-metric">
+            <div class="k">建議光景</div>
+            <div class="v" id="solarScene">頂樓曙光</div>
+          </div>
+          <div class="solar-metric">
+            <div class="k">對應高度</div>
+            <div class="v" id="solarAlt">1,280m</div>
+          </div>
+        </div>
+
+        <div class="solar-controls">
+          <div class="slider-row">
+            <span style="font-size:12px;font-weight:800;color:var(--muted);">05:00</span>
+            <input type="range" class="solar-slider" id="solarSlider" min="300" max="1410" step="5" value="370" aria-label="調整阿里山時間" />
+            <span style="font-size:12px;font-weight:800;color:var(--muted);">23:30</span>
+          </div>
+          <div class="preset-chips" id="presetChips">
+            <button class="preset-chip active" data-min="365">🌅 破曉</button>
+            <button class="preset-chip" data-min="510">🌤️ 晨光</button>
+            <button class="preset-chip" data-min="750">☀️ 正午</button>
+            <button class="preset-chip" data-min="930">⛅ 午後</button>
+            <button class="preset-chip" data-min="1035">🌇 雲海</button>
+            <button class="preset-chip" data-min="1260">🌌 星夜</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE ITINERARY -->
+    <section class="section" id="itinerary">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">SECTION 01 · INTERACTIVE TIMELINE</div>
+          <h2 class="sec-title">雙日互動行程與光影聯動</h2>
+          <p class="sec-desc">點擊任一行程節點展開攻略細節，並即時驅動阿里山日光移至該時段。</p>
+        </div>
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-day="all">兩日全覽</button>
+          <button class="tab-btn" data-day="1">Day 1 · 12/04 (五)</button>
+          <button class="tab-btn" data-day="2">Day 2 · 12/05 (六)</button>
+        </div>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="card">
+          <div class="timeline-list" id="timelineList"></div>
+        </div>
+
+        <div class="media-stack">
+          <div class="card" style="padding: 16px;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:10px;">官方關鍵圖資（點擊放大檢視）</div>
+            <div class="media-stack">
+              <div class="zoom-card" data-zoom="assets/thsr_chiayi_exit2_map.png" data-caption="高鐵嘉義站 1 樓車站大廳出口 2（旅客服務中心旁）集合位置">
+                <img src="assets/thsr_chiayi_exit2_map.png" alt="高鐵嘉義站 1F 出口 2 地圖" />
+                <div class="zoom-cap">
+                  <span>📍 高鐵嘉義站 1F 出口 2 地圖</span>
+                  <span style="color:var(--accent);font-size:12px;">放大 ↗</span>
+                </div>
+              </div>
+              <div class="zoom-card" data-zoom="assets/official_itinerary.png" data-caption="Veeam be:Connected 官方兩日行程表">
+                <img src="assets/official_itinerary.png" alt="官方兩日行程表" />
+                <div class="zoom-cap">
+                  <span>🗓️ Veeam 官方兩日行程表</span>
+                  <span style="color:var(--accent);font-size:12px;">放大 ↗</span>
+                </div>
+              </div>
+              <div class="zoom-card" data-zoom="Veeam_Alishan_2026_行前準備一頁圖卡.jpg" data-caption="Veeam 阿里山英迪格 2800×3140 高解析一頁式圖卡">
+                <img src="Veeam_Alishan_2026_行前準備一頁圖卡.jpg" alt="一頁式行前準備圖卡" />
+                <div class="zoom-cap">
+                  <span>🖼️ 一頁式行前總覽圖卡 (JPG)</span>
+                  <span style="color:var(--accent);font-size:12px;">放大 ↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ELEVATION & OUTFIT SIMULATOR -->
+    <section class="section" id="altitude">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">SECTION 02 · ALTITUDE & LAYERING SIMULATOR</div>
+          <h2 class="sec-title">海拔爬升 × 溫差與洋蔥式穿搭模擬器</h2>
+          <p class="sec-desc">從平地 28m 攀升至奮起湖 1,405m，溫差可達 10°C 以上；點擊各據點即時檢視穿搭層級。</p>
+        </div>
+      </div>
+
+      <div class="card elev-grid">
+        <div class="elev-svg-box">
+          <svg viewBox="0 0 640 210" style="width:100%;height:auto;display:block;">
+            <defs>
+              <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04" />
+              </linearGradient>
+            </defs>
+            <line x1="20" y1="175" x2="620" y2="175" stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4" />
+            <line x1="20" y1="115" x2="620" y2="115" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4" />
+            <line x1="20" y1="55" x2="620" y2="55" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4" />
+            <path d="M 48 172 C 120 172, 165 168, 225 168 C 295 168, 345 64, 415 64 C 485 64, 520 42, 585 42 L 585 182 L 48 182 Z" fill="url(#elevFill)" />
+            <path d="M 48 172 C 120 172, 165 168, 225 168 C 295 168, 345 64, 415 64 C 485 64, 520 42, 585 42" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" />
+            <g id="elevDots"></g>
+          </svg>
+          <div class="elev-nodes" id="elevNodes"></div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--accent);" id="outfitPlaceTag">阿里山英迪格酒店 · 海拔 1,280m</div>
+              <div style="font-size:22px;font-weight:900;margin-top:2px;" id="outfitTempRange">預估 9°C – 17°C · 清晨風大</div>
+            </div>
+            <span class="pill" id="outfitWindBadge">三層洋蔥穿搭</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;" id="outfitAdvice">
+            頂樓面東賞日出與雲海時體感最冷，務必加上防風保暖外套；室內論壇與餐廳有暖氣，建議內層維持透氣商務休閒。
+          </p>
+          <div class="outfit-layers" id="outfitLayers"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LIVE FACILITY RADAR & THSR CALCULATOR -->
+    <section class="section" id="facilities">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">SECTION 03 · LIVE HOTEL RADAR & TRANSIT</div>
+          <h2 class="sec-title">英迪格設施即時狀態 × 高鐵接駁試算</h2>
+          <p class="sec-desc">設施開放燈號會隨您上方設定的「日光時間」即時亮燈變化。</p>
+        </div>
+      </div>
+
+      <div class="dual-grid">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:16px;font-weight:900;">🏨 阿里山英迪格設施雷達</div>
+              <div style="font-size:12.5px;color:var(--muted);">依目前模擬時刻 <strong id="radarClockEcho" style="color:var(--accent);">06:10</strong> 即時判斷</div>
+            </div>
+            <span class="pill cool">黃金級綠建築 · 84 房</span>
+          </div>
+          <div class="facility-list" id="facilityList"></div>
+          <div style="margin-top:12px;padding:11px 13px;border-radius:var(--radius-md);background:var(--warn-bg);border:1px solid var(--warn-border);font-size:12.5px;">
+            ⚠️ <strong>環保與退房紅線：</strong>響應環保<strong>不提供一次性牙刷、牙膏</strong>；房內附成人拖鞋 2 雙。參加 Day 2 奮起湖行程須於 <strong>08:55 前</strong>完成早餐並退房（09:00 準時發車）。
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:16px;font-weight:900;">🚄 高鐵嘉義站出發／回程試算器</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">選擇您的高鐵出發站，立即計算 10:45 AM 集合緩衝與 15:50 解散後回程窗口</div>
+          <div class="station-chips" id="stationChips">
+            <button class="station-btn active" data-st="taichung">台中出發</button>
+            <button class="station-btn" data-st="taipei">台北出發</button>
+            <button class="station-btn" data-st="taoyuan">桃園出發</button>
+            <button class="station-btn" data-st="hsinchu">新竹出發</button>
+            <button class="station-btn" data-st="zuoying">左營出發</button>
+          </div>
+          <div class="thsr-result" id="thsrResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SMART PACKING CHECKLIST -->
+    <section class="section" id="packing">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">SECTION 04 · INTERACTIVE PACKING CHECKLIST</div>
+          <h2 class="sec-title">互動式打包檢核表（自動儲存進度）</h2>
+          <p class="sec-desc">勾選後自動記憶於瀏覽器本機，並支援自訂新增個人物品。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pack-header">
+          <div class="ring-wrap">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6" />
+              <circle id="packRing" cx="32" cy="32" r="26" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"
+                stroke-dasharray="163.36" stroke-dashoffset="163.36" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset 0.35s ease;" />
+              <text id="packPctText" x="32" y="37" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="900">0%</text>
+            </svg>
+            <div>
+              <div style="font-size:16px;font-weight:900;" id="packSummaryTitle">尚未開始打包</div>
+              <div style="font-size:12.5px;color:var(--muted);" id="packSummarySub">已完成 0 / 16 項 · 標註「必備」者為官方特別提醒</div>
+            </div>
+          </div>
+
+          <div class="pack-filters" id="packFilters">
+            <button class="filter-chip active" data-cat="all">全部</button>
+            <button class="filter-chip" data-cat="critical">🚨 必帶紅線</button>
+            <button class="filter-chip" data-cat="business">💼 證件商務</button>
+            <button class="filter-chip" data-cat="wear">🧥 保暖穿搭</button>
+            <button class="filter-chip" data-cat="care">💊 藥品防護</button>
+            <button class="filter-chip" data-cat="leisure">🏊 泳池休閒</button>
+            <button class="filter-chip" data-cat="todo">僅看未勾選</button>
+          </div>
+        </div>
+
+        <div class="pack-grid" id="packGrid"></div>
+
+        <div class="add-custom-row">
+          <input type="text" id="customPackInput" placeholder="新增個人必帶物品（例如：筆電充電器、備用鏡頭、名片盒）..." />
+          <button class="btn-pill primary" id="addCustomBtn">＋ 加入清單</button>
+          <button class="btn-pill" id="resetPackBtn">↺ 重置勾選</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACTS -->
+    <section class="section" id="contacts">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">SECTION 05 · ONE-TAP CONTACTS</div>
+          <h2 class="sec-title">現場緊急聯絡窗口與地點導航</h2>
+          <p class="sec-desc">支援手機一鍵撥號、複製電話與開啟 Google Maps 導航。</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="pill">DIGITIMES 現場聯絡人</span>
+          <div style="font-size:19px;font-weight:900;">Ms. 蕭怡恩 Ian</div>
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">0933-349-148</div>
+          <div style="font-size:12.5px;color:var(--muted);">ian.hsiao@digitimes.com</div>
+          <div class="contact-actions">
+            <a class="btn-pill primary" href="tel:0933349148">📞 撥號</a>
+            <button class="btn-pill" data-copy="0933349148">📋 複製電話</button>
+            <button class="btn-pill" data-copy="ian.hsiao@digitimes.com">✉️ 複製信箱</button>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="pill cool">DIGITIMES 現場聯絡人</span>
+          <div style="font-size:19px;font-weight:900;">Mr. 朱哲玄 Vic</div>
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">0906-999-331</div>
+          <div style="font-size:12.5px;color:var(--muted);">vic.chu@digitimes.com</div>
+          <div class="contact-actions">
+            <a class="btn-pill primary" href="tel:0906999331">📞 撥號</a>
+            <button class="btn-pill" data-copy="0906999331">📋 複製電話</button>
+            <button class="btn-pill" data-copy="vic.chu@digitimes.com">✉️ 複製信箱</button>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="pill live">下榻飯店 · 阿里山英迪格</span>
+          <div style="font-size:18px;font-weight:900;">Hotel Indigo Alishan</div>
+          <div style="font-size:13.5px;font-weight:700;">嘉義縣番路鄉公田村龍頭 20 號</div>
+          <div style="font-size:12.5px;color:var(--muted);">海拔 ~1,280m · IHG 洲際酒店集團</div>
+          <div class="contact-actions">
+            <a class="btn-pill primary" target="_blank" rel="noopener" href="https://maps.google.com/?q=阿里山英迪格酒店">🗺️ Google Maps</a>
+            <button class="btn-pill" data-copy="嘉義縣番路鄉公田村龍頭20號">📋 複製地址</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Prepared for <strong>Howard Liao Ph.D.</strong> · Veeam be:Connected Executive Roundtable (2026/12/04–12/05)<br />
+      Executive Design System · Single-URL Native RWD + Living Alishan Daylight Engine
+    </footer>
+  </main>
+
+  <!-- FLOATING QUICK DOCK -->
+  <div class="fab-dock">
+    <button class="fab-btn accent" id="fabPass">🎫 出示 A0007</button>
+    <button class="fab-btn" id="fabPrint">🖨️ 列印 / PDF</button>
+  </div>
+
+  <!-- LIGHTBOX / CHECK-IN PASS MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox">
+      <button class="btn-pill" id="modalClose" style="position:absolute;top:14px;right:14px;">✕ 關閉</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製到剪貼簿</div>
+
+  <script>
+    /* ================================================================
+       1. LIVING ALISHAN DAYLIGHT ENGINE (Canvas + Sky + Clouds + Stars)
+       ================================================================ */
+    const SKY_STOPS = [
+      { m: 300,  phase: "🌌 破曉前夕 · 阿里山微光星夜", scene: "星夜微明", temp: 9,  alt: "1,280m", bright: false, top: [8,14,34],   mid: [20,33,68],  low: [48,52,88],  hor: [94,70,96],  glow: "rgba(129,140,248,0.30)", stars: 0.95 },
+      { m: 365,  phase: "🌅 黎明破曉 · 玉山曙光初露",   scene: "頂樓賞日出", temp: 10, alt: "1,280m", bright: false, top: [18,28,62],  mid: [62,56,96],  low: [214,104,64],hor: [252,190,108],glow: "rgba(251,146,60,0.42)", stars: 0.28 },
+      { m: 450,  phase: "🌤️ 山間晨光 · 金色雲海漫步",   scene: "粟餐廳早餐", temp: 13, alt: "1,280m", bright: true,  top: [44,116,196],mid: [110,174,228],low: [236,204,162],hor: [254,238,200],glow: "rgba(253,224,71,0.36)", stars: 0.0 },
+      { m: 645,  phase: "☀️ 上午晴空 · 高鐵嘉義集合",   scene: "出口2報到", temp: 21, alt: "28m",    bright: true,  top: [28,118,214],mid: [96,178,242],low: [192,226,250],hor: [238,247,255],glow: "rgba(250,204,21,0.32)", stars: 0.0 },
+      { m: 780,  phase: "☀️ 正午高光 · 嘉義美食時光",   scene: "正午晴朗", temp: 23, alt: "35m",    bright: true,  top: [20,104,202],mid: [82,168,238],low: [176,220,248],hor: [232,244,255],glow: "rgba(253,224,71,0.34)", stars: 0.0 },
+      { m: 930,  phase: "⛅ 午後斜陽 · 圓桌論壇攀升",   scene: "AI圓桌論壇", temp: 16, alt: "1,280m", bright: true,  top: [42,96,174], mid: [118,148,196],low: [236,178,128],hor: [252,216,162],glow: "rgba(251,191,36,0.38)", stars: 0.0 },
+      { m: 1035, phase: "🌇 黃金時刻 · 頂樓日落雲海",   scene: "日落雲海", temp: 13, alt: "1,280m", bright: false, top: [26,26,64],  mid: [114,48,84], low: [228,104,52],hor: [252,184,86], glow: "rgba(249,115,22,0.48)", stars: 0.16 },
+      { m: 1140, phase: "🌆 藍調夜幕 · 貴賓晚宴時刻",   scene: "貴賓晚宴", temp: 11, alt: "1,280m", bright: false, top: [9,15,38],   mid: [22,30,68],  low: [42,46,84],  hor: [68,54,90],  glow: "rgba(56,189,248,0.28)", stars: 0.72 },
+      { m: 1290, phase: "🌌 阿里山星夜 · 頂樓觀星酒吧", scene: "觀星酒吧", temp: 10, alt: "1,280m", bright: false, top: [3,7,20],    mid: [10,18,44],  low: [18,28,58],  hor: [28,38,68],  glow: "rgba(148,163,184,0.22)", stars: 1.0 },
+      { m: 1410, phase: "🌌 深夜靜謐 · 高山微風好眠",   scene: "靜謐星空", temp: 9,  alt: "1,280m", bright: false, top: [2,6,18],    mid: [8,14,36],   low: [14,22,48],  hor: [20,30,56],  glow: "rgba(129,140,248,0.20)", stars: 1.0 }
+    ];
+
+    let currentMinutes = 370; // 06:10 Sunrise default
+    let autoFlow = true;
+    let scrollSync = false;
+    let animTargetMinutes = null;
+    let lastFrameTs = 0;
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const lerpRGB = (c1, c2, t) => `rgb(${Math.round(lerp(c1[0],c2[0],t))}, ${Math.round(lerp(c1[1],c2[1],t))}, ${Math.round(lerp(c1[2],c2[2],t))})`;
+
+    function getSkyState(min) {
+      const clamped = Math.max(300, Math.min(1410, min));
+      let a = SKY_STOPS[0], b = SKY_STOPS[SKY_STOPS.length - 1];
+      for (let i = 0; i < SKY_STOPS.length - 1; i++) {
+        if (clamped >= SKY_STOPS[i].m && clamped <= SKY_STOPS[i + 1].m) {
+          a = SKY_STOPS[i]; b = SKY_STOPS[i + 1]; break;
+        }
+      }
+      const span = Math.max(1, b.m - a.m);
+      const t = (clamped - a.m) / span;
+      const nearest = t < 0.5 ? a : b;
+      return {
+        top: lerpRGB(a.top, b.top, t),
+        mid: lerpRGB(a.mid, b.mid, t),
+        low: lerpRGB(a.low, b.low, t),
+        hor: lerpRGB(a.hor, b.hor, t),
+        stars: lerp(a.stars, b.stars, t),
+        temp: Math.round(lerp(a.temp, b.temp, t)),
+        phase: nearest.phase,
+        scene: nearest.scene,
+        alt: nearest.alt,
+        bright: nearest.bright,
+        glow: nearest.glow
+      };
+    }
+
+    function formatMinutes(m) {
+      const total = Math.round(m);
+      const hh = String(Math.floor(total / 60) % 24).padStart(2, "0");
+      const mm = String(total % 60).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    // Canvas stars, sun motes & drifting sea of clouds
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    let cw = 0, ch = 0;
+    const stars = Array.from({ length: 85 }, () => ({
+      x: Math.random(), y: Math.random() * 0.65,
+      r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.0015 + Math.random() * 0.0025
+    }));
+    const clouds = Array.from({ length: 7 }, (_, i) => ({
+      x: (i / 7) * 1.3 - 0.15,
+      y: 0.64 + (i % 3) * 0.09,
+      w: 0.34 + (i % 3) * 0.14,
+      h: 0.08 + (i % 2) * 0.04,
+      speed: 0.000014 + (i % 3) * 0.000009,
+      alpha: 0.11 + (i % 3) * 0.05
+    }));
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth; ch = window.innerHeight;
+      canvas.width = cw * dpr; canvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function applyDaylight(min) {
+      const st = getSkyState(min);
+      const root = document.documentElement;
+      root.style.setProperty("--sky-top", st.top);
+      root.style.setProperty("--sky-mid", st.mid);
+      root.style.setProperty("--sky-low", st.low);
+      root.style.setProperty("--sky-horizon", st.hor);
+      root.style.setProperty("--sun-glow", st.glow);
+
+      if (root.getAttribute("data-theme") === "daylight") {
+        root.setAttribute("data-phase", st.bright ? "bright" : "dark");
+      } else {
+        root.removeAttribute("data-phase");
+      }
+
+      // Compute sun/moon arc position (05:30 -> 18:30 solar arc, night moon arc)
+      const isDay = min >= 330 && min <= 1110;
+      const p = isDay ? (min - 330) / (1110 - 330) : ((min > 1110 ? min - 1110 : min + 1440 - 1110) / 660);
+      const xPct = 10 + p * 80;
+      const yPct = 66 - Math.sin(p * Math.PI) * 52;
+      root.style.setProperty("--sun-x", `${xPct.toFixed(1)}%`);
+      root.style.setProperty("--sun-y", `${yPct.toFixed(1)}%`);
+
+      // Update Hero SVG Solar Arc
+      const svgX = 28 + p * 364;
+      const svgY = 134 - Math.sin(p * Math.PI) * 106;
+      const sunGroup = document.getElementById("svgSunGroup");
+      const sunCore = document.getElementById("svgSunCore");
+      if (sunGroup) {
+        sunGroup.setAttribute("transform", `translate(${svgX.toFixed(1)}, ${svgY.toFixed(1)})`);
+        sunCore.setAttribute("fill", isDay ? "#fffbeb" : "#e2e8f0");
+      }
+
+      // Update UI Readouts
+      const timeStr = formatMinutes(min);
+      document.getElementById("solarClock").textContent = timeStr;
+      document.getElementById("radarClockEcho").textContent = timeStr;
+      document.getElementById("solarPhaseName").textContent = st.phase;
+      document.getElementById("solarTemp").textContent = `${st.temp}°C`;
+      document.getElementById("solarScene").textContent = st.scene;
+      document.getElementById("solarAlt").textContent = st.alt;
+      document.getElementById("solarSlider").value = Math.round(min);
+
+      // Update preset highlight
+      document.querySelectorAll("#presetChips .preset-chip").forEach(btn => {
+        const bm = Number(btn.dataset.min);
+        btn.classList.toggle("active", Math.abs(bm - min) < 65);
+      });
+
+      updateFacilitiesRadar(min);
+      return st;
+    }
+
+    function renderLoop(ts) {
+      const dt = lastFrameTs ? Math.min(60, ts - lastFrameTs) : 16;
+      lastFrameTs = ts;
+
+      if (animTargetMinutes !== null) {
+        const diff = animTargetMinutes - currentMinutes;
+        if (Math.abs(diff) < 1.2) {
+          currentMinutes = animTargetMinutes;
+          animTargetMinutes = null;
+        } else {
+          currentMinutes += diff * 0.09;
+        }
+      } else if (autoFlow && !scrollSync) {
+        currentMinutes += dt * 0.011; // gentle continuous sun flow
+        if (currentMinutes > 1410) currentMinutes = 300;
+      }
+
+      const st = applyDaylight(currentMinutes);
+
+      // Draw Stars + Drifting Sea of Clouds on Canvas
+      ctx.clearRect(0, 0, cw, ch);
+
+      if (st.stars > 0.04) {
+        for (const s of stars) {
+          const tw = 0.55 + 0.45 * Math.sin(ts * s.speed + s.phase);
+          ctx.fillStyle = `rgba(255, 252, 240, ${(st.stars * tw * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x * cw, s.y * ch, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Soft drifting cloud bands
+      for (const c of clouds) {
+        c.x += c.speed * dt;
+        if (c.x > 1.25) c.x = -c.w;
+        const cx = c.x * cw, cy = c.y * ch, rx = c.w * cw * 0.5, ry = c.h * ch;
+        const g = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx);
+        const cloudTint = st.bright ? "255,255,255" : "254,215,170";
+        g.addColorStop(0, `rgba(${cloudTint}, ${c.alpha})`);
+        g.addColorStop(1, `rgba(${cloudTint}, 0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    /* ================================================================
+       2. INTERACTIVE CONTROLS (Slider, Arc Drag, Flow, Scroll-Sync, Theme)
+       ================================================================ */
+    const slider = document.getElementById("solarSlider");
+    const btnFlow = document.getElementById("btnFlowToggle");
+    const btnScroll = document.getElementById("btnScrollSync");
+    const themeSelect = document.getElementById("themeSelect");
+
+    function setFlow(state) {
+      autoFlow = state;
+      btnFlow.textContent = autoFlow ? "☀️ 日光流動中" : "⏸️ 日光已暫停";
+      btnFlow.classList.toggle("active-mode", autoFlow);
+    }
+
+    slider.addEventListener("input", (e) => {
+      setFlow(false);
+      animTargetMinutes = null;
+      currentMinutes = Number(e.target.value);
+    });
+
+    btnFlow.addEventListener("click", () => {
+      if (scrollSync) { scrollSync = false; btnScroll.classList.remove("active-mode"); }
+      setFlow(!autoFlow);
+    });
+
+    btnScroll.addEventListener("click", () => {
+      scrollSync = !scrollSync;
+      btnScroll.classList.toggle("active-mode", scrollSync);
+      if (scrollSync) {
+        setFlow(false);
+        syncSunToScroll();
+        showToast("已啟用「捲動光影」：上下滑動頁面即可推移阿里山日光");
+      }
+    });
+
+    function syncSunToScroll() {
+      if (!scrollSync) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      currentMinutes = 330 + ratio * (1350 - 330);
+    }
+    window.addEventListener("scroll", syncSunToScroll, { passive: true });
+
+    // Drag directly on Solar Arc SVG
+    const arcWrap = document.getElementById("solarArcWrap");
+    let draggingArc = false;
+    function scrubArc(clientX) {
+      const rect = arcWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      setFlow(false);
+      animTargetMinutes = null;
+      currentMinutes = 300 + ratio * (1410 - 300);
+    }
+    arcWrap.addEventListener("pointerdown", (e) => { draggingArc = true; scrubArc(e.clientX); });
+    window.addEventListener("pointermove", (e) => {
+      if (draggingArc) scrubArc(e.clientX);
+      // Cursor halo & card sheen
+      const halo = document.getElementById("cursorHalo");
+      halo.style.left = `${e.clientX}px`;
+      halo.style.top = `${e.clientY}px`;
+    });
+    window.addEventListener("pointerup", () => { draggingArc = false; });
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    document.querySelectorAll("#presetChips .preset-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setFlow(false);
+        animTargetMinutes = Number(btn.dataset.min);
+      });
+    });
+
+    themeSelect.addEventListener("change", (e) => {
+      document.documentElement.setAttribute("data-theme", e.target.value);
+      localStorage.setItem("veeam_alishan_theme", e.target.value);
+    });
+    const savedTheme = localStorage.getItem("veeam_alishan_theme");
+    if (savedTheme) {
+      themeSelect.value = savedTheme;
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    /* ================================================================
+       3. COUNTDOWN TO 2026/12/04 10:45:00+08:00
+       ================================================================ */
+    const TARGET_TS = new Date("2026-12-04T10:45:00+08:00").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, TARGET_TS - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cdD").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdH").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdM").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdS").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================================================================
+       4. INTERACTIVE ITINERARY (with Sun Teleport + Track A/B Switch)
+       ================================================================ */
+    const ITINERARY = [
+      {
+        id: "d1-1", day: 1, time: "10:45", sunMin: 645, sunTag: "☀️ 上午晴空",
+        title: "高鐵嘉義站集合報到",
+        meta: "1 樓車站大廳出口 2（旅客服務中心旁）｜報到編號 A0007",
+        detail: "請尋找手持【Veeam be:Connected】手舉牌的工作人員，報出姓名「廖倫豪」與編號 A0007 領取名牌並登車。建議 10:30 前抵達高鐵嘉義站。",
+        map: "高鐵嘉義站"
+      },
+      {
+        id: "d1-2", day: 1, time: "11:30–13:00", sunMin: 735, sunTag: "☀️ 正午高光",
+        title: "嘉義林聰明沙鍋魚頭（呷意館）午餐",
+        meta: "嘉義市東區中正路 361 號｜暖胃補充體力準備上山",
+        detail: "品味嘉義經典沙鍋魚頭。上山前若容易暈車，建議於餐後上車前 30 分鐘自行服用暈車藥（山路車程約 60–75 分鐘，爬升至海拔 1,280m）。",
+        map: "林聰明沙鍋魚頭 呷意館"
+      },
+      {
+        id: "d1-3", day: 1, time: "14:30–16:45", sunMin: 915, sunTag: "⛅ 午後斜陽",
+        title: "阿里山英迪格雙軌主題行程",
+        meta: "Track A 圓桌論壇〈建構可信賴的 AI 資料藍圖〉／ Track B 眷屬觀光",
+        dualTrack: true,
+        trackA: "【Track A · 高階圓桌論壇】聚焦企業 AI 資料治理、不可變備份（Immutable Backup）與跨雲資料韌性藍圖交流；建議攜帶名片與筆電／平板。",
+        trackB: "【Track B · 眷屬觀光體驗行程】主辦方安排專車接駁探索阿里山周邊山林與在地人文景點；建議穿著好走防滑鞋並攜帶輕便防風外套。",
+        map: "阿里山英迪格酒店"
+      },
+      {
+        id: "d1-4", day: 1, time: "16:45–18:30", sunMin: 1035, sunTag: "🌇 黃昏雲海",
+        title: "頂樓觀日落雲海・無邊際戲水池畔休憩",
+        meta: "頂樓景觀台 & 溫水無邊際戲水池（開放至 22:00）",
+        detail: "12 月初阿里山日落約在 17:15 左右，是捕捉金色雲海與晚霞的黃金窗口。若欲使用頂樓無邊際戲水池／熱水池，請攜帶泳衣與泳褲。",
+        map: "阿里山英迪格酒店"
+      },
+      {
+        id: "d1-5", day: 1, time: "18:30–21:00", sunMin: 1170, sunTag: "🌌 星夜酒吧",
+        title: "貴賓晚宴 & 頂樓觀星平台 / 'aveoveoyu 酒吧",
+        meta: "晚宴前確認 Day 2 細節｜頂樓觀星與酒吧開放至 23:30",
+        detail: "與各界 CIO / CISO 領袖深度交流。餐後可上頂樓觀星平台感受 1,280m 無光害星空（夜間氣溫驟降至 10°C 左右，請穿保暖外套）。",
+        map: "阿里山英迪格酒店"
+      },
+      {
+        id: "d2-1", day: 2, time: "05:30–06:30", sunMin: 365, sunTag: "🌅 破曉曙光",
+        title: "頂樓面東賞玉山群峰日出與晨間雲海",
+        meta: "頂樓 05:30 開放｜免搭小火車即可直眺象山與玉山曙光",
+        detail: "清晨山風強且氣溫最低（約 9°–11°C），務必穿著羽絨／防風外套、圍巾或毛帽。手機與相機電池在低溫下耗電較快，建議隨身攜帶行動電源。",
+        map: "阿里山英迪格酒店"
+      },
+      {
+        id: "d2-2", day: 2, time: "06:30–08:55", sunMin: 465, sunTag: "🌤️ 山間晨光",
+        title: "1F ton'u kitchen 粟餐廳早餐 & 退房紅線",
+        meta: "⚠️ 參加奮起湖者須於 08:55 前完成早餐並 Check-out",
+        detail: "官方早餐供應 06:30–10:00（一般退房 11:00），但參加奮起湖老街行程的貴賓請務必於 08:55 前辦妥退房並寄放／上車行李，遊覽車 09:00 準時發車！",
+        map: "阿里山英迪格酒店"
+      },
+      {
+        id: "d2-3", day: 2, time: "09:00–12:30", sunMin: 590, sunTag: "☀️ 高山暖陽",
+        title: "奮起湖老街漫步（海拔 1,405m）→ 下山返嘉義",
+        meta: "09:30–10:30 老街漫步｜11:00–12:30 返回嘉義市區",
+        detail: "此行最高海拔點（1,405m），老街階梯與石板路較多，請穿防滑好走鞋；下山路段彎道多，易暈車者請提前備藥。",
+        map: "奮起湖老街"
+      },
+      {
+        id: "d2-4", day: 2, time: "12:30–15:50", sunMin: 860, sunTag: "⛅ 午後文化",
+        title: "新北平啤酒鴨午餐 → 故宮南院導覽 → 高鐵解散",
+        meta: "12:30 午餐｜14:00–15:30 故宮南院｜15:50 高鐵嘉義站圓滿解散",
+        detail: "午後於故宮南院欣賞典藏特展，15:50 準時送達高鐵嘉義站。建議預訂 16:15 以後的回程高鐵車次最從容。",
+        map: "國立故宮博物院南部院區"
+      }
+    ];
+
+    let activeDayFilter = "all";
+    let activeStopId = "d1-1";
+    let activeTrack = "A";
+
+    function renderTimeline() {
+      const list = document.getElementById("timelineList");
+      const items = ITINERARY.filter(i => activeDayFilter === "all" || String(i.day) === activeDayFilter);
+      list.innerHTML = items.map(item => {
+        const isActive = item.id === activeStopId;
+        const trackHtml = item.dualTrack ? `
+          <div class="track-switch" onclick="event.stopPropagation()">
+            <button class="track-pill ${activeTrack==='A'?'active':''}" onclick="switchTrack('A')">Track A · AI 圓桌論壇</button>
+            <button class="track-pill ${activeTrack==='B'?'active':''}" onclick="switchTrack('B')">Track B · 眷屬觀光</button>
+          </div>
+          <div>${activeTrack === 'A' ? item.trackA : item.trackB}</div>
+        ` : `<div>${item.detail}</div>`;
+
+        return `
+          <div class="tl-item ${isActive ? 'active-stop' : ''}" data-id="${item.id}" data-sun="${item.sunMin}">
+            <div>
+              <div class="tl-time">${item.time}</div>
+              <span class="tl-day-tag">Day ${item.day}</span>
+            </div>
+            <div>
+              <div class="tl-title">${item.title}</div>
+              <div class="tl-meta">${item.meta}</div>
+            </div>
+            <span class="tl-sun-badge">${item.sunTag}</span>
+            <div class="tl-detail">
+              ${trackHtml}
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn-pill" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://maps.google.com/?q=${encodeURIComponent(item.map)}">🗺️ 開啟地圖</a>
+                <button class="btn-pill" onclick="event.stopPropagation(); teleportSun(${item.sunMin}, '${item.title}')">☀️ 預覽此時段天光</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".tl-item").forEach(el => {
+        el.addEventListener("click", () => {
+          activeStopId = el.dataset.id;
+          renderTimeline();
+          teleportSun(Number(el.dataset.sun));
+        });
+      });
+    }
+
+    window.switchTrack = function(t) {
+      activeTrack = t;
+      renderTimeline();
+    };
+    window.teleportSun = function(min, label) {
+      setFlow(false);
+      if (scrollSync) { scrollSync = false; btnScroll.classList.remove("active-mode"); }
+      animTargetMinutes = min;
+      if (label) showToast(`已切換阿里山天光至「${label}」(${formatMinutes(min)})`);
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDayFilter = btn.dataset.day;
+        renderTimeline();
+      });
+    });
+    renderTimeline();
+
+    /* ================================================================
+       5. ELEVATION & OUTFIT SIMULATOR
+       ================================================================ */
+    const ELEV_POINTS = [
+      {
+        id: "thsr", name: "高鐵嘉義站", alt: "28m", x: 48, y: 172,
+        temp: "19°C – 24°C · 舒適晴朗", badge: "輕便一層＋薄外套",
+        advice: "平地氣候溫和舒適，搭車移動以透氣商務休閒為主，將厚外套置於隨身行李袋方便上山取用。",
+        layers: [
+          { icon: "👔", title: "底層｜透氣襯衫 / Polo 衫", desc: "高鐵與遊覽車冷氣適中，排汗舒適為佳", lit: true },
+          { icon: "🧶", title: "中層｜針織衫 / 輕薄衛衣", desc: "平地可暫收於背包，上山前再穿上", lit: false },
+          { icon: "🧥", title: "外層｜防風保暖羽絨外套", desc: "嘉義平地暫不需穿著，備於車上隨手可取", lit: false }
+        ]
+      },
+      {
+        id: "city", name: "嘉義市區 / 故宮南院", alt: "35m", x: 225, y: 168,
+        temp: "20°C – 24°C · 陽光和煦", badge: "商務休閒兩層",
+        advice: "林聰明沙鍋魚頭用餐與故宮南院室內導覽皆屬溫和氣溫；故宮南院戶外廣場風勢稍大可加薄外罩。",
+        layers: [
+          { icon: "👔", title: "底層｜商務休閒上衣", desc: "室內導覽與用餐最舒適的體感層", lit: true },
+          { icon: "🧶", title: "中層｜輕量西裝外套 / 開襟衫", desc: "進出冷氣展館與戶外步道防微風", lit: true },
+          { icon: "🧥", title: "外層｜重保暖防風外套", desc: "可放置於遊覽車座位上", lit: false }
+        ]
+      },
+      {
+        id: "indigo", name: "阿里山英迪格酒店", alt: "1,280m", x: 415, y: 64,
+        temp: "9°C – 17°C · 早晚溫差大", badge: "完整三層洋蔥穿搭",
+        advice: "頂樓面東賞日出、日落雲海與夜間觀星時風大低溫，務必穿足三層防風保暖；論壇會議室與餐廳則有舒適空調。",
+        layers: [
+          { icon: "👔", title: "底層｜吸濕發熱衣 / 商務長袖", desc: "室內圓桌論壇脫掉外套依然俐落有型", lit: true },
+          { icon: "🧶", title: "中層｜刷毛 / 輕量羽絨中層", desc: "鎖住體溫，傍晚看雲海必備", lit: true },
+          { icon: "🧥", title: "外層｜防風連帽外套＋圍巾", desc: "05:30 頂樓賞日出抗強風核心裝備", lit: true }
+        ]
+      },
+      {
+        id: "fenqihu", name: "奮起湖老街", alt: "1,405m", x: 585, y: 42,
+        temp: "11°C – 16°C · 山間涼爽", badge: "保暖防風＋防滑鞋",
+        advice: "此行最高海拔！上午山林間陰涼且石板階梯多，偶有山嵐濕氣，建議穿著防風外套、好走防滑鞋並隨身帶折疊傘。",
+        layers: [
+          { icon: "👔", title: "底層｜透氣長袖上衣", desc: "老街步行微出汗時保持乾爽不著涼", lit: true },
+          { icon: "🧶", title: "中層｜保暖中層衣", desc: "海拔 1,405m 樹蔭處體感偏涼", lit: true },
+          { icon: "👟", title: "外層與鞋履｜防風外套＋防滑好走鞋", desc: "應對老街坡道石階與午後山霧", lit: true }
+        ]
+      }
+    ];
+
+    let activeElevId = "indigo";
+    function renderElevation() {
+      const dotsG = document.getElementById("elevDots");
+      const nodesDiv = document.getElementById("elevNodes");
+      dotsG.innerHTML = ELEV_POINTS.map(pt => {
+        const active = pt.id === activeElevId;
+        return `
+          <g style="cursor:pointer;" onclick="selectElev('${pt.id}')">
+            ${active ? `<circle cx="${pt.x}" cy="${pt.y}" r="15" fill="var(--accent)" opacity="0.24" />` : ""}
+            <circle cx="${pt.x}" cy="${pt.y}" r="${active ? 8 : 6}" fill="${active ? 'var(--accent)' : 'var(--bg-card-solid)'}" stroke="var(--accent)" stroke-width="3" />
+            <text x="${pt.x}" y="${pt.y - 16}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">${pt.alt}</text>
+            <text x="${pt.x}" y="198" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${pt.name}</text>
+          </g>
+        `;
+      }).join("");
+
+      nodesDiv.innerHTML = ELEV_POINTS.map(pt => `
+        <button class="elev-btn ${pt.id === activeElevId ? 'active' : ''}" onclick="selectElev('${pt.id}')">
+          <span class="el-name">${pt.name}</span>
+          <span class="el-alt">▲ ${pt.alt}</span>
+        </button>
+      `).join("");
+
+      const cur = ELEV_POINTS.find(p => p.id === activeElevId);
+      document.getElementById("outfitPlaceTag").textContent = `${cur.name} · 海拔 ${cur.alt}`;
+      document.getElementById("outfitTempRange").textContent = cur.temp;
+      document.getElementById("outfitWindBadge").textContent = cur.badge;
+      document.getElementById("outfitAdvice").textContent = cur.advice;
+      document.getElementById("outfitLayers").innerHTML = cur.layers.map(l => `
+        <div class="layer-card ${l.lit ? 'lit' : ''}">
+          <div class="layer-icon">${l.icon}</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">${l.title}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${l.desc}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.selectElev = function(id) { activeElevId = id; renderElevation(); };
+    renderElevation();
+
+    /* ================================================================
+       6. LIVE HOTEL FACILITY RADAR (Synced with Solar Clock)
+       ================================================================ */
+    const FACILITIES = [
+      { name: "頂樓觀景台 / 'aveoveoyu 酒吧", open: 330, close: 1410, hours: "05:30 – 23:30", note: "賞日出、日落雲海與高海拔觀星" },
+      { name: "無邊際戲水池 / 熱水池", open: 360, close: 1320, hours: "06:00 – 22:00", note: "須著泳衣泳褲，孩童須成人陪同" },
+      { name: "1F ton'u kitchen 粟餐廳早餐", open: 390, close: 600,  hours: "06:30 – 10:00", note: "奮起湖團請於 08:55 前用餐完畢" },
+      { name: "24H 健身房", open: 0, close: 1440, hours: "24 小時開放", note: "建議攜帶運動服與運動鞋" }
+    ];
+
+    function updateFacilitiesRadar(min) {
+      const box = document.getElementById("facilityList");
+      box.innerHTML = FACILITIES.map(f => {
+        let cls = "closed", label = "🔴 已打烊";
+        if (min >= f.open && min <= f.close) {
+          cls = "open"; label = "🟢 開放中";
+        } else if (f.open - min > 0 && f.open - min <= 45) {
+          cls = "soon"; label = "🟡 即將開放";
+        }
+        return `
+          <div class="fac-card">
+            <span class="fac-status ${cls}">${label}</span>
+            <div class="fac-name">${f.name}</div>
+            <div class="fac-hours">🕒 ${f.hours}</div>
+            <div style="font-size:12px;color:var(--muted);">${f.note}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ================================================================
+       7. THSR BUFFER CALCULATOR
+       ================================================================ */
+    const THSR_DATA = {
+      taichung: { dur: "22–25 分鐘", go: "09:50 – 10:05 發車", back: "16:15 後北上車次", note: "台中至嘉義車程極短，建議搭 10:05 前南下列車，約 10:30 抵達嘉義站，從容前往 1F 出口 2 報到。" },
+      taipei:   { dur: "85–95 分鐘", go: "08:40 – 09:00 發車", back: "16:15 後北上車次", note: "台北直達／跳蛙車次約 1.5 小時抵嘉義，建議選擇 09:00 前南下班次確保 10:30 前抵達。" },
+      taoyuan:  { dur: "65–72 分鐘", go: "09:05 – 09:20 發車", back: "16:15 後北上車次", note: "桃園出發約 70 分鐘抵嘉義，建議預留 15 分鐘站內步行至 1 樓出口 2 旅客服務中心旁。" },
+      hsinchu:  { dur: "52–60 分鐘", go: "09:20 – 09:35 發車", back: "16:15 後北上車次", note: "新竹至嘉義約 1 小時，抵達後由 1F 大廳 2 號出口尋找 Veeam 手舉牌人員。" },
+      zuoying:  { dur: "30–35 分鐘", go: "09:50 – 10:00 發車", back: "16:10 後南下車次", note: "左營北上嘉義僅約半小時，建議搭 10:00 前列車，10:30 抵達並完成報到（編號 A0007）。" }
+    };
+
+    function renderTHSR(stKey) {
+      const d = THSR_DATA[stKey];
+      document.getElementById("thsrResult").innerHTML = `
+        <div class="thsr-stat"><div class="k">預估車程</div><div class="v">${d.dur}</div></div>
+        <div class="thsr-stat"><div class="k">12/04 建議去程</div><div class="v">${d.go}</div></div>
+        <div class="thsr-stat"><div class="k">報到截止目標</div><div class="v">10:45 AM 出口 2</div></div>
+        <div class="thsr-stat"><div class="k">12/05 建議回程</div><div class="v">${d.back}</div></div>
+        <div class="thsr-note">💡 ${d.note}</div>
+      `;
+    }
+    document.querySelectorAll("#stationChips .station-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#stationChips .station-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTHSR(btn.dataset.st);
+      });
+    });
+    renderTHSR("taichung");
+
+    /* ================================================================
+       8. SMART PACKING CHECKLIST (localStorage + Custom Items + Ring)
+       ================================================================ */
+    const DEFAULT_PACK = [
+      { id: "p1",  cat: "critical", name: "個人牙刷、牙膏", sub: "黃金級綠建築飯店不提供一次性備品", must: true },
+      { id: "p2",  cat: "critical", name: "個人暈車藥", sub: "山路彎道多；依法規主辦方不得提供藥物", must: true },
+      { id: "p3",  cat: "critical", name: "防風保暖厚外套", sub: "05:30 頂樓賞日出與夜間觀星約 9–11°C", must: true },
+      { id: "p4",  cat: "business", name: "身分證 / 健保卡 / 個人名片", sub: "住宿登記與 CIO 圓桌論壇交流必備", must: true },
+      { id: "p5",  cat: "business", name: "高鐵電子票證 / 手機報到編號 A0007", sub: "12/04 10:45 出口 2 快速報到", must: true },
+      { id: "p6",  cat: "business", name: "行動電源與充電線", sub: "低溫賞日出拍照耗電較快", must: false },
+      { id: "p7",  cat: "wear",     name: "洋蔥式內層與中層保暖衣", sub: "應對平地 23°C 至高山 10°C 溫差", must: true },
+      { id: "p8",  cat: "wear",     name: "防滑好走鞋", sub: "奮起湖老街石板路與故宮南院步行", must: true },
+      { id: "p9",  cat: "wear",     name: "隨身折疊傘 / 輕便雨具", sub: "山區午後易起霧或陣雨", must: true },
+      { id: "p10", cat: "wear",     name: "圍巾 / 毛帽（選配）", sub: "頂樓清晨賞日出抗山風超實用", must: false },
+      { id: "p11", cat: "care",     name: "防曬乳、防蚊液、蚊蟲藥膏", sub: "官方提醒山林戶外活動防護", must: true },
+      { id: "p12", cat: "care",     name: "個人常備藥品與保濕護唇膏", sub: "高山乾燥防乾裂", must: false },
+      { id: "p13", cat: "leisure",  name: "泳衣、泳褲、泳帽", sub: "頂樓無邊際戲水池 / 熱水池 06:00–22:00", must: false },
+      { id: "p14", cat: "leisure",  name: "太陽眼鏡", sub: "阿里山日出與正午高海拔紫外線強", must: false },
+      { id: "p15", cat: "leisure",  name: "運動服與運動鞋", sub: "飯店 24 小時健身房使用", must: false },
+      { id: "p16", cat: "leisure",  name: "孩童室內拖鞋（如有孩童同行）", sub: "房內僅提供成人室內拖鞋 2 雙", must: false }
+    ];
+
+    const STORE_KEY = "veeam_alishan_pack_v2";
+    let packState = JSON.parse(localStorage.getItem(STORE_KEY) || '{"checked":{},"custom":[]}');
+    let activePackFilter = "all";
+
+    function savePack() { localStorage.setItem(STORE_KEY, JSON.stringify(packState)); }
+
+    function renderPacking() {
+      const allItems = [...DEFAULT_PACK, ...packState.custom];
+      const total = allItems.length;
+      const done = allItems.filter(i => packState.checked[i.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const circ = 163.36;
+      document.getElementById("packRing").style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(2);
+      document.getElementById("packPctText").textContent = `${pct}%`;
+      document.getElementById("packSummaryTitle").textContent =
+        pct === 100 ? "🎉 行囊 100% 準備就緒，隨時出發阿里山！" :
+        pct >= 50 ? "🧳 打包進度過半，持續收尾中" : "📋 勾選檢核每一項出發必備裝備";
+      document.getElementById("packSummarySub").textContent = `已完成 ${done} / ${total} 項 · 自動儲存於本機瀏覽器`;
+
+      const filtered = allItems.filter(i => {
+        if (activePackFilter === "all") return true;
+        if (activePackFilter === "todo") return !packState.checked[i.id];
+        return i.cat === activePackFilter;
+      });
+
+      const grid = document.getElementById("packGrid");
+      grid.innerHTML = filtered.length ? filtered.map(item => {
+        const isChecked = !!packState.checked[item.id];
+        return `
+          <div class="pack-item ${isChecked ? 'checked' : ''}" data-pid="${item.id}">
+            <div class="pack-box">${isChecked ? "✓" : ""}</div>
+            <div>
+              <div class="pack-name">${item.name}${item.must ? '<span class="pack-tag">必備</span>' : ''}</div>
+              <div class="pack-sub">${item.sub}</div>
+            </div>
+          </div>
+        `;
+      }).join("") : `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-weight:700;">此分類已全部完成勾選 ✨</div>`;
+
+      grid.querySelectorAll(".pack-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const id = el.dataset.pid;
+          packState.checked[id] = !packState.checked[id];
+          savePack();
+          renderPacking();
+        });
+      });
+    }
+
+    document.querySelectorAll("#packFilters .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#packFilters .filter-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePackFilter = btn.dataset.cat;
+        renderPacking();
+      });
+    });
+
+    document.getElementById("addCustomBtn").addEventListener("click", () => {
+      const inp = document.getElementById("customPackInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      packState.custom.push({ id: "c_" + Date.now(), cat: "business", name: val, sub: "個人自訂項目", must: false });
+      inp.value = "";
+      savePack();
+      renderPacking();
+      showToast(`已新增「${val}」至打包清單`);
+    });
+
+    document.getElementById("customPackInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("addCustomBtn").click();
+    });
+
+    document.getElementById("resetPackBtn").addEventListener("click", () => {
+      packState.checked = {};
+      savePack();
+      renderPacking();
+      showToast("已重置所有打包勾選狀態");
+    });
+    renderPacking();
+
+    /* ================================================================
+       9. MODALS, LIGHTBOX, CHECK-IN PASS & CLIPBOARD TOAST
+       ================================================================ */
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalContent = document.getElementById("modalContent");
+
+    function openModal(html) {
+      modalContent.innerHTML = html;
+      modalBackdrop.classList.add("open");
+    }
+    function closeModal() { modalBackdrop.classList.remove("open"); }
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    function openCheckinPass() {
+      openModal(`
+        <div style="padding:18px 8px;">
+          <span class="pill">Veeam be:Connected Executive Roundtable</span>
+          <div style="font-size:15px;color:var(--muted);font-weight:700;margin-top:14px;">貴賓報到證 · 現場出示給工作人員</div>
+          <div class="pass-code-huge">A0007</div>
+          <div style="font-size:26px;font-weight:900;">廖倫豪 博士 · Howard Liao Ph.D.</div>
+          <div style="font-size:14px;color:var(--muted);margin-top:10px;">
+            2026/12/04 (五) 10:45 AM · 高鐵嘉義站 1F 出口 2（旅客服務中心旁）<br />
+            下榻：阿里山英迪格酒店｜現場聯絡：蕭怡恩 0933-349148
+          </div>
+        </div>
+      `);
+    }
+    document.getElementById("btnShowPass").addEventListener("click", openCheckinPass);
+    document.getElementById("fabPass").addEventListener("click", openCheckinPass);
+    document.getElementById("fabPrint").addEventListener("click", () => window.print());
+
+    document.querySelectorAll(".zoom-card").forEach(card => {
+      card.addEventListener("click", () => {
+        openModal(`
+          <div style="font-size:15px;font-weight:800;margin-bottom:12px;padding-right:64px;">${card.dataset.caption}</div>
+          <img src="${card.dataset.zoom}" alt="${card.dataset.caption}" />
+        `);
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).then(() => showToast(`已複製：${txt}`)).catch(() => showToast(`請手動複製：${txt}`));
+    }
+    document.getElementById("copyCodeBtn").addEventListener("click", () => copyText("A0007"));
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => copyText(btn.dataset.copy));
+    });
+
+    // Start Living Daylight Engine!
+    requestAnimationFrame(renderLoop);
+  </script>
+</body>
+</html>
