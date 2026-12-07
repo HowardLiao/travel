@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>清水・梧棲 慢遊一日全覽｜3D 地理動線・即時氣象・流體風場指南</title>
+  <meta name="description" content="Howard Liao Ph.D. 清水・梧棲慢遊一日遊完整圖文導覽：3D MapLibre 立體路線、雙方案切換（假日 11 站 / 平日 9 站）、即時 Open-Meteo 氣象與海風流體力學視覺化。" />
+  <meta property="og:title" content="清水・梧棲 慢遊一日全覽｜3D 動線與海風流體指南" />
+  <meta property="og:description" content="09:00 清水牙醫啟程 → 水錠咖啡 → 紫雲巖 → 清水美食 → 鰲峰山大楊油庫 → 港區藝術中心 → 梧棲出張所 → 高美濕地夕陽。" />
+  <meta property="og:type" content="website" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-deep: #0b0f19;
+      --card: rgba(15, 20, 32, 0.72);
+      --card-solid: #111827;
+      --card-hover: rgba(22, 30, 48, 0.86);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-amber: rgba(245, 158, 11, 0.38);
+      --border-cyan: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-glow: #fde68a;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --sunset: #f97316;
+      --rose: #fb7185;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: "PingFang TC", "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen Fluid Dynamics Flow Canvas */
+    #fluid-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Soft ambient fluid auroras */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 10%, rgba(245, 158, 11, 0.13), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 85% 25%, rgba(56, 189, 248, 0.12), transparent 62%),
+        radial-gradient(ellipse 60% 50% at 50% 90%, rgba(249, 115, 22, 0.11), transparent 65%);
+      transition: background 1.2s var(--ease-fluid);
+    }
+
+    /* Top Sticky Glass Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(7, 9, 15, 0.74);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.25s var(--ease-fluid);
+    }
+    .nav-back:hover { color: var(--text); border-color: var(--amber); background: rgba(245,158,11,0.12); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.25s var(--ease-fluid);
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+
+    .plan-pill-group {
+      display: inline-flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .plan-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-fluid);
+    }
+    .plan-pill.active {
+      background: linear-gradient(135deg, var(--amber), var(--sunset));
+      color: #090d16;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(7, 10, 18, 0.9));
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      padding: 42px 38px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      margin-bottom: 28px;
+    }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.26;
+      filter: saturate(1.25) contrast(1.06);
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(7, 9, 15, 0.92) 25%, rgba(7, 9, 15, 0.65) 65%, rgba(7, 9, 15, 0.85) 100%);
+      pointer-events: none;
+    }
+    .hero-left, .hero-right { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber-glow);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 50px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #fde68a 70%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--amber-glow);
+      line-height: 1.2;
+    }
+    .kpi-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--amber), var(--sunset));
+      color: #090d16;
+      font-weight: 900;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35);
+      transition: transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245, 158, 11, 0.48); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-fluid);
+    }
+    .btn-ghost:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); }
+
+    /* Hero Right: Live Fluid Weather & Wind Compass Card */
+    .wx-hero-card {
+      background: rgba(10, 15, 28, 0.78);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .wx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .wx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+    .wx-temp-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .wx-temp {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .wx-cond {
+      font-size: 14px;
+      color: var(--amber-glow);
+      font-weight: 700;
+    }
+    .wx-compass {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.6));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .wx-compass-n {
+      position: absolute;
+      top: 4px;
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+    .wx-arrow {
+      font-size: 24px;
+      color: var(--cyan);
+      transition: transform 0.9s var(--ease-fluid);
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+    }
+    .wx-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .wx-m {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .wx-m-lbl { font-size: 11px; color: var(--muted); }
+    .wx-m-val { font-size: 14.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    .wx-sunset-bar {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(249, 115, 22, 0.18), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin: 44px 0 18px;
+      flex-wrap: wrap;
+    }
+    .sec-eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sec-desc {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+
+    /* Glass Panel */
+    .glass-panel {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Fluid Dynamics Interactive Wind Tunnel & Altitude Simulator */
+    .fluid-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    .fluid-lab-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: radial-gradient(circle at 30% 40%, rgba(14, 24, 44, 0.92), rgba(7, 10, 18, 0.98));
+      min-height: 290px;
+      cursor: crosshair;
+    }
+    #tunnel-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .fluid-lab-hud {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fluid-chip {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: var(--cyan);
+      backdrop-filter: blur(8px);
+    }
+    .fluid-lab-footer {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .regime-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .regime-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px;
+      color: var(--muted);
+      font-family: var(--font);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-fluid);
+    }
+    .regime-btn strong { display: block; font-size: 13px; color: var(--text); }
+    .regime-btn span { font-size: 11px; }
+    .regime-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--cyan);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+
+    .outfit-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .outfit-stats {
+      display: flex;
+      gap: 16px;
+      margin: 10px 0 12px;
+      flex-wrap: wrap;
+    }
+    .outfit-stat { font-size: 12.5px; color: var(--muted); }
+    .outfit-stat b { color: var(--amber-glow); font-size: 15px; }
+    .outfit-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .outfit-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: var(--amber-glow);
+    }
+
+    /* 7-Day Forecast Strip */
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .fc-day {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      transition: transform 0.25s var(--ease-fluid), border-color 0.25s;
+    }
+    .fc-day:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .fc-day.weekend {
+      background: rgba(245, 158, 11, 0.09);
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+    .fc-date { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+    .fc-day.weekend .fc-date { color: var(--amber-glow); }
+    .fc-ico { font-size: 24px; margin: 6px 0; }
+    .fc-temp { font-size: 13.5px; font-weight: 900; }
+    .fc-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* 3D Map Showcase Container */
+    .map-shell {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-amber);
+      background: #0c0a09;
+      height: 620px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6);
+    }
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .map-toolbar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+    .map-btn-group {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+    .map-btn {
+      background: rgba(12, 10, 9, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-fluid);
+    }
+    .map-btn:hover { border-color: var(--amber); color: var(--amber-glow); }
+    .map-btn.active {
+      background: linear-gradient(135deg, var(--amber), var(--sunset));
+      color: #090d16;
+      border-color: transparent;
+    }
+
+    /* Map Elevation Bar */
+    .elev-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 15;
+      background: rgba(12, 10, 9, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .elev-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .elev-svg { width: 100%; height: 54px; display: block; }
+
+    /* Custom Map Markers */
+    .marker-pin {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .marker-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #090d16;
+      border: 2px solid rgba(255,255,255,0.92);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.65);
+      transition: transform 0.22s var(--ease-fluid);
+    }
+    .marker-pin:hover .marker-dot, .marker-pin.active .marker-dot { transform: scale(1.22); }
+    .marker-label {
+      background: rgba(12, 10, 9, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .marker-pin.compact-hide .marker-label { opacity: 0; pointer-events: none; }
+    .marker-pin.compact-hide:hover .marker-label,
+    .marker-pin.compact-hide.active .marker-label { opacity: 1 !important; }
+
+    .maplibregl-popup-content {
+      background: rgba(12, 14, 22, 0.95) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px !important;
+      padding: 12px 14px !important;
+      font-family: var(--font);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65) !important;
+      max-width: 270px;
+    }
+    .maplibregl-popup-tip { border-top-color: rgba(12, 14, 22, 0.95) !important; }
+
+    /* Illustrated Travelogue Cards */
+    .stop-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-fluid);
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+      color: var(--amber-glow);
+    }
+
+    .itinerary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .story-card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-fluid), border-color 0.35s, box-shadow 0.35s;
+    }
+    .story-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 158, 11, 0.48);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .story-card.hidden-stop { display: none; }
+    .story-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .story-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-fluid);
+    }
+    .story-card:hover .story-img-wrap img { transform: scale(1.05); }
+    .story-img-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,9,15,0.12) 0%, rgba(7,9,15,0.82) 100%);
+    }
+    .story-num {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(7, 9, 15, 0.82);
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      color: var(--amber-glow);
+      backdrop-filter: blur(8px);
+    }
+    .story-time {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #e0f2fe;
+      backdrop-filter: blur(8px);
+    }
+    .story-img-title {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+    }
+    .story-img-title h3 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+    }
+    .story-img-title .sub-addr {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .story-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .story-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #e2e8f0;
+    }
+    .badge.amber { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.38); color: var(--amber-glow); }
+    .badge.cyan { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.38); color: #7dd3fc; }
+    .badge.emerald { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.38); color: #6ee7b7; }
+    .badge.rose { background: rgba(251,113,133,0.15); border-color: rgba(251,113,133,0.38); color: #fda4af; }
+
+    .story-text {
+      font-size: 13.8px;
+      color: #cbd5e1;
+      line-height: 1.72;
+    }
+    .story-tip {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--amber);
+      padding: 9px 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+    .story-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .story-btn {
+      flex: 1;
+      min-width: 120px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-fluid);
+    }
+    .story-btn.fly {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .story-btn.fly:hover { background: var(--cyan); color: #090d16; }
+    .story-btn.gmap {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text);
+    }
+    .story-btn.gmap:hover { border-color: var(--amber); color: var(--amber-glow); }
+
+    /* Practical Info & Checklist Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .alert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .alert-table th, .alert-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+    }
+    .alert-table th { color: var(--muted); font-size: 11.5px; font-weight: 800; }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .check-item:hover { border-color: var(--cyan); }
+    .check-item input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .check-item.done {
+      opacity: 0.62;
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .check-item.done span { text-decoration: line-through; }
+    .progress-bar-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s var(--ease-fluid);
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      .fluid-grid, .itinerary-grid, .info-grid { grid-template-columns: 1fr; }
+      .forecast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .map-shell { height: 520px; }
+    }
+    @media (max-width: 600px) {
+      .forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .regime-tabs { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .map-shell { height: 470px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Live Fullscreen Fluid Dynamics Streamline Field -->
+  <canvas id="fluid-canvas"></canvas>
+  <div class="ambient-glow" id="ambient-glow"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a class="nav-back" href="../">← Travel Hub</a>
+        <a class="nav-brand" href="#top">🌊 清水・梧棲 慢遊全覽</a>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#weather-fluid">即時氣象與流體風場</a>
+        <a class="nav-link" href="#map-3d">3D 立體路線圖</a>
+        <a class="nav-link" href="#itinerary">圖文深度遊程</a>
+        <a class="nav-link" href="#checklist">公休防雷與檢核</a>
+      </div>
+      <div class="plan-pill-group" role="group" aria-label="行程方案切換">
+        <button class="plan-pill active" id="nav-btn-full11" onclick="switchPlan('full11')">週六日 11 站</button>
+        <button class="plan-pill" id="nav-btn-std9" onclick="switchPlan('std9')">週四五 9 站</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <img class="hero-bg-img" src="./images/hero_gaomei.jpg" alt="台中高美濕地海岸夕陽" />
+      <div class="hero-overlay"></div>
+
+      <div class="hero-left">
+        <div class="eyebrow">HOWARD LIAO PH.D. · TAICHUNG COASTAL FLUID ITINERARY</div>
+        <h1>清水・梧棲<br />山海風場慢遊一日全覽</h1>
+        <p class="hero-sub">
+          從 09:00 清水牙醫從容啟程，漫步老宅手沖咖啡與乾隆百年紫雲巖，攀升海拔 210m 大肚山台地俯瞰海線平原，再順著台灣海峽的東北季風滑向梧棲昭和老街與高美濕地黃金夕陽。
+        </p>
+
+        <div class="hero-kpis">
+          <div class="kpi">
+            <div class="kpi-val" id="kpi-stops">11 站</div>
+            <div class="kpi-lbl" id="kpi-plan-lbl">假日完全版</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val" id="kpi-dist">34.5 km</div>
+            <div class="kpi-lbl">OSRM 實測道路</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val" id="kpi-drive">~63 分</div>
+            <div class="kpi-lbl">總行車時間</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">2m → 210m</div>
+            <div class="kpi-lbl">海陸高程落差</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#map-3d">🗺️ 探索 3D 立體路線圖</a>
+          <a class="btn-ghost" href="#itinerary">📖 閱讀 11 站圖文遊程</a>
+          <button class="btn-ghost" onclick="startFlythroughFromHero()">▶ 啟動 3D 飛行導覽</button>
+        </div>
+      </div>
+
+      <!-- LIVE WEATHER & FLUID WIND COMPASS -->
+      <div class="hero-right wx-hero-card">
+        <div>
+          <div class="wx-top">
+            <div>
+              <div class="wx-badge"><span class="pulse-dot"></span><span id="wx-live-tag">即時氣象連線中 · 清水／高美</span></div>
+              <div class="wx-temp-row">
+                <div class="wx-temp" id="wx-temp">23.3°C</div>
+                <div>
+                  <div class="wx-cond" id="wx-cond">晴朗微風</div>
+                  <div style="font-size:12px;color:var(--muted);" id="wx-apparent">體感 27.5°C · 濕度 91%</div>
+                </div>
+              </div>
+            </div>
+            <div class="wx-compass" title="即時風向流場羅盤">
+              <span class="wx-compass-n">N</span>
+              <div class="wx-arrow" id="wx-arrow">↑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wx-metrics">
+          <div class="wx-m">
+            <div class="wx-m-lbl">即時風速</div>
+            <div class="wx-m-val" id="wx-wind">3.2 km/h</div>
+          </div>
+          <div class="wx-m">
+            <div class="wx-m-lbl">最大陣風</div>
+            <div class="wx-m-val" id="wx-gust">11.2 km/h</div>
+          </div>
+          <div class="wx-m">
+            <div class="wx-m-lbl">風向角</div>
+            <div class="wx-m-val" id="wx-dir">177° 南風</div>
+          </div>
+        </div>
+
+        <div class="wx-sunset-bar">
+          <div>
+            <div style="font-weight:900;color:var(--amber-glow);">🌅 高美濕地今日夕陽窗</div>
+            <div style="font-size:11.5px;color:#e2e8f0;">建議 16:35 抵達木棧道卡位黃金魔幻時刻</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:18px;font-weight:900;color:#fff;" id="wx-sunset">17:09</div>
+            <div style="font-size:11px;color:var(--muted);" id="wx-sunrise">日出 06:28</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEATHER + FLUID DYNAMICS WIND TUNNEL SECTION -->
+    <section id="weather-fluid">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">FLUID DYNAMICS & COASTAL TELEMETRY</div>
+          <h2 class="sec-title">海陸風場流體力學 × 即時氣象與穿搭模擬</h2>
+        </div>
+        <p class="sec-desc">
+          清水與梧棲橫跨「市區靜風層 → 大肚山 210m 地形抬升流 → 高美濕地海陸邊界層」。下方流體風洞以即時風向／風速驅動流線，滑鼠或手指滑過可激發真實渦流（Vortex）。
+        </p>
+      </div>
+
+      <div class="glass-panel">
+        <div class="fluid-grid">
+          <!-- Interactive Fluid Wind Tunnel -->
+          <div class="fluid-lab-box" id="tunnel-wrap">
+            <canvas id="tunnel-canvas"></canvas>
+            <div class="fluid-lab-hud">
+              <span class="fluid-chip" id="tunnel-regime-label">🌊 模式：高美濕地海陸邊界層 (2m)</span>
+              <span class="fluid-chip" id="tunnel-re-label">Re 流場強度：中高速亂流</span>
+            </div>
+            <div class="fluid-lab-footer">
+              <span>💡 在畫面上移動滑鼠／滑動手指可擾動氣流產生渦旋</span>
+              <span id="tunnel-vel-label">流場向量同步 Open-Meteo</span>
+            </div>
+          </div>
+
+          <!-- Regime Switcher & Wind-Chill Outfit Simulator -->
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">切換三大微氣候流場（同步改變全頁流體粒子與體感穿搭）</div>
+            <div class="regime-tabs">
+              <button class="regime-btn" id="reg-city" onclick="setFluidRegime('city')">
+                <strong>🏙️ 清水市區</strong>
+                <span>海拔 18m · 層流微風</span>
+              </button>
+              <button class="regime-btn" id="reg-hill" onclick="setFluidRegime('hill')">
+                <strong>⛰️ 大肚山台地</strong>
+                <span>海拔 210m · 地形抬升</span>
+              </button>
+              <button class="regime-btn active" id="reg-coast" onclick="setFluidRegime('coast')">
+                <strong>🌅 高美濕地</strong>
+                <span>海拔 2m · 海風邊界層</span>
+              </button>
+            </div>
+
+            <div class="outfit-card" id="outfit-panel">
+              <div style="font-size:15px;font-weight:900;color:var(--text);" id="outfit-title">🌅 高美濕地｜海風邊界層防風穿搭</div>
+              <div class="outfit-stats">
+                <div class="outfit-stat">預估氣溫 <b id="outfit-temp">22.5°C</b></div>
+                <div class="outfit-stat">海風風切體感 <b id="outfit-feel">19.2°C</b></div>
+                <div class="outfit-stat">風力倍率 <b id="outfit-windx">2.2× 陣風</b></div>
+              </div>
+              <p style="font-size:13px;color:#cbd5e1;" id="outfit-desc">
+                台灣海峽開闊海岸毫無地形遮蔽，日落前氣溫驟降且東北季風伴隨強勁陣風，海風會快速帶走體表熱量（對流散熱效應）。
+              </p>
+              <div class="outfit-tags" id="outfit-tags">
+                <span class="outfit-tag">🧥 防風連帽外套必備</span>
+                <span class="outfit-tag">🧣 輕薄圍巾／頸套</span>
+                <span class="outfit-tag">🧦 穿襪子（水錠咖啡脫鞋）</span>
+                <span class="outfit-tag">🕶️ 防風偏光墨鏡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Live Forecast Strip -->
+        <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:13.5px;font-weight:900;">📅 清水・高美濕地 7 日天氣與風速預報（金框標示為 11 站全開放週末）</div>
+          <div style="font-size:12px;color:var(--muted);">資料來源：Open-Meteo 即時氣象模型（自動更新）</div>
+        </div>
+        <div class="forecast-grid" id="forecast-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3D INTERACTIVE ROUTE MAP -->
+    <section id="map-3d">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">3D SPATIAL ROUTE & OSRM REAL GEOMETRY</div>
+          <h2 class="sec-title">3D 立體地理動線圖（含流體動線與海拔剖面）</h2>
+        </div>
+        <p class="sec-desc">
+          採用真實 OpenStreetMap / OSRM 道路幾何與 3D 傾角地圖。點擊任意地標或下方海拔剖面點即可 3D 飛覽；右鍵拖曳可自由旋轉視角與俯仰角。
+        </p>
+      </div>
+
+      <div class="map-shell">
+        <div id="map"></div>
+
+        <div class="map-toolbar">
+          <div class="map-btn-group">
+            <button class="map-btn active" id="map-btn-full11" onclick="switchPlan('full11')">週六日 11 站全覽 (34.5 km)</button>
+            <button class="map-btn" id="map-btn-std9" onclick="switchPlan('std9')">週四五 9 站精簡 (22.5 km)</button>
+          </div>
+          <div class="map-btn-group">
+            <button class="map-btn" id="btn-fly" onclick="toggleFlythrough()">▶ 3D 飛行導覽</button>
+            <button class="map-btn" onclick="fitOverview()">🗺️ 全景</button>
+            <button class="map-btn" id="btn-sat" onclick="toggleBasemap()">🛰️ 衛星實景</button>
+          </div>
+        </div>
+
+        <div class="elev-dock">
+          <div class="elev-head">
+            <span>📈 行程地形海拔剖面（點擊節點即刻 3D 飛往該站）</span>
+            <span id="elev-summary">平地 18m → 鰲峰山 115m → 大楊油庫 210m → 高美濕地 2m</span>
+          </div>
+          <svg class="elev-svg" id="elev-svg" viewBox="0 0 1000 54" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- RICH ILLUSTRATED TRAVELOGUE -->
+    <section id="itinerary">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">ILLUSTRATED FULL-DAY TRAVELOGUE</div>
+          <h2 class="sec-title">完整圖文並茂遊程說明（09:00 – 17:40）</h2>
+        </div>
+        <p class="sec-desc">
+          已依您的專屬約束精準排序：09:00 清水牙醫 → 10:10 水錠咖啡 → 步行 5 分鐘直達紫雲巖不移車；並已移除台中海洋館、梧棲漁港與 MITSUI OUTLET PARK。
+        </p>
+      </div>
+
+      <div class="stop-filter-bar">
+        <button class="filter-chip active" onclick="filterCategory('all', this)">✨ 全部站點</button>
+        <button class="filter-chip" onclick="filterCategory('morning', this)">☕ 上午｜市區咖啡與古廟</button>
+        <button class="filter-chip" onclick="filterCategory('food', this)">🍜 美食｜清水在地必吃</button>
+        <button class="filter-chip" onclick="filterCategory('hill', this)">⛰️ 午後｜山海高地與歷史</button>
+        <button class="filter-chip" onclick="filterCategory('coast', this)">🌅 黃昏｜藝文老街與夕陽</button>
+      </div>
+
+      <div class="itinerary-grid" id="itinerary-grid"></div>
+    </section>
+
+    <!-- PRACTICAL ALERTS & INTERACTIVE CHECKLIST -->
+    <section id="checklist">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">EXECUTIVE BRIEFING & PRE-TRIP CHECKLIST</div>
+          <h2 class="sec-title">公休防雷矩陣・潮汐安全・行前打包檢核</h2>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="glass-panel">
+          <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">⚠️ 2026 最新公休與避雷總表</h3>
+          <p style="font-size:13px;color:var(--muted);">最推薦 <strong>週六或週日</strong> 出發（11 站全開）；若改平日出發，建議 <strong>週四或週五</strong> 並切換 9 站精簡版。</p>
+          <table class="alert-table">
+            <thead>
+              <tr><th>站點</th><th>公休／開放限制</th><th>實務對策</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>水錠咖啡</strong></td>
+                <td>週一、二公休（10:00–17:00）</td>
+                <td>需脫鞋穿襪；車停紫雲巖周邊步行前往</td>
+              </tr>
+              <tr>
+                <td><strong>清水牛肉麵</strong></td>
+                <td>週三公休（10:00–20:30）</td>
+                <td>中午尖峰建議 12:05 前入座避排隊</td>
+              </tr>
+              <tr>
+                <td><strong>清水國小宿舍群</strong></td>
+                <td>週六日 08:00–20:00；平日 16:00 後</td>
+                <td>假日限定排入；平日自動切換 9 站版</td>
+              </tr>
+              <tr>
+                <td><strong>大楊油庫</strong></td>
+                <td>公園全天開放；內部僅週六 10:00–12:00</td>
+                <td>下午可外觀拍照＋順遊大楊國小彩繪</td>
+              </tr>
+              <tr>
+                <td><strong>港區藝術中心</strong></td>
+                <td>週一休館（展館 09:00–17:30）</td>
+                <td>免門票；對面清水眷村 2026/07 起主區整修，僅海灣繪本館與言八營業</td>
+              </tr>
+              <tr>
+                <td><strong>梧棲文化出張所</strong></td>
+                <td>官方週二、三公休</td>
+                <td>出發前可致電 <code>04-2656-5658</code> 複核</td>
+              </tr>
+              <tr>
+                <td><strong>高美濕地木棧道</strong></td>
+                <td>漲潮前後 1.5 小時封閉</td>
+                <td>出發前查詢 <a href="https://www.gaomei.com.tw/gaomei-wetland/open-hours/" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800;">高美濕地木棧道開放時刻表 ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="glass-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="font-size:18px;font-weight:900;">✅ 互動行前檢核表</h3>
+            <span id="check-count" style="font-size:13px;font-weight:900;color:var(--emerald);">0 / 7 完成</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="check-progress"></div></div>
+
+          <div class="check-list" id="check-list">
+            <label class="check-item"><input type="checkbox" data-id="c1" /><span><strong>穿一雙好穿脫的襪子：</strong>水錠咖啡入內為木質老宅空間，規定脫鞋並穿著襪子。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c2" /><span><strong>攜帶防風連帽外套與輕薄圍巾：</strong>大楊油庫高地與高美濕地冬季海風強勁，日落前後溫差大。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c3" /><span><strong>停車定位「清水紫雲巖周邊」：</strong>10:00 牙醫結束後一次停好，步行串聯水錠咖啡＋紫雲巖＋樹下阿婆粉圓。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c4" /><span><strong>確認高美濕地木棧道當日潮汐開放時間：</strong>避免滿潮封閉無法下木棧道拍倒影。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c5" /><span><strong>致電複核梧棲文化出張所（04-2656-5658）：</strong>確認當日特展與浴衣／冰淇淋營業狀態。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c6" /><span><strong>備妥現金零錢：</strong>樹下阿婆粉圓與部分清水在地老攤位以現金交易為主。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c7" /><span><strong>手機滿電＋行動電源：</strong>高美濕地夕陽倒影＋3D 地圖導航耗電較快。</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Howard Liao Ph.D. · Taichung Coastal Slow Travel Guide · Hosted on GitHub Pages</div>
+      <div>Map Engine: MapLibre GL JS + OSRM · Live Weather: Open-Meteo · Fluid Dynamics Canvas</div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. REAL OSRM ROUTES & 11-STOP RICH DATA
+    // =========================================================================
+    const ROUTE_11 = [[120.57297, 24.26551], [120.57344, 24.26671], [120.57443, 24.26637], [120.57488, 24.26751], [120.57534, 24.26868], [120.57563, 24.26942], [120.57592, 24.27014], [120.57725, 24.2697], [120.57791, 24.26947], [120.57822, 24.27016], [120.57859, 24.2711], [120.5789, 24.27182], [120.57901, 24.27225], [120.57962, 24.27217], [120.57991, 24.27151], [120.57986, 24.27113], [120.57975, 24.27079], [120.57944, 24.27083], [120.57923, 24.27086], [120.57903, 24.27098], [120.57893, 24.27136], [120.57888, 24.27148], [120.57805, 24.27181], [120.57719, 24.2721], [120.57667, 24.27228], [120.57611, 24.27087], [120.57555, 24.26944], [120.57526, 24.26869], [120.5748, 24.26754], [120.57434, 24.2664], [120.57344, 24.26671], [120.5748, 24.26754], [120.57443, 24.26637], [120.57519, 24.26485], [120.57608, 24.26457], [120.57631, 24.26453], [120.57648, 24.26466], [120.57713, 24.26562], [120.57792, 24.26688], [120.57813, 24.26723], [120.57833, 24.26727], [120.57853, 24.26734], [120.57977, 24.26784], [120.58019, 24.26811], [120.58039, 24.26821], [120.58074, 24.26798], [120.58085, 24.26798], [120.58105, 24.26815], [120.58177, 24.26912], [120.58201, 24.26963], [120.58197, 24.26991], [120.58126, 24.27146], [120.58128, 24.27161], [120.58175, 24.2718], [120.58228, 24.27229], [120.58233, 24.27223], [120.58242, 24.27221], [120.5825, 24.27225], [120.58253, 24.27232], [120.5825, 24.2724], [120.58275, 24.2728], [120.58302, 24.27293], [120.5834, 24.27296], [120.5836, 24.27298], [120.58373, 24.27287], [120.58409, 24.27315], [120.58424, 24.2735], [120.5852, 24.27359], [120.58558, 24.27368], [120.58585, 24.27382], [120.58635, 24.27427], [120.58647, 24.27444], [120.58656, 24.27488], [120.58676, 24.2755], [120.58695, 24.27578], [120.58745, 24.27601], [120.58788, 24.27612], [120.58823, 24.27633], [120.58863, 24.27658], [120.58903, 24.27648], [120.58965, 24.27624], [120.59051, 24.27558], [120.59139, 24.27543], [120.59166, 24.27556], [120.59296, 24.27482], [120.5938, 24.27452], [120.59385, 24.27411], [120.59417, 24.27398], [120.59514, 24.27344], [120.59694, 24.27426], [120.59756, 24.27418], [120.59807, 24.27392], [120.59843, 24.27361], [120.59876, 24.27334], [120.59968, 24.27285], [120.60028, 24.2739], [120.60058, 24.27393], [120.60161, 24.27344], [120.6023, 24.27306], [120.60313, 24.27289], [120.60385, 24.27294], [120.60491, 24.27286], [120.60585, 24.27262], [120.60654, 24.27246], [120.60662, 24.27244], [120.60738, 24.27222], [120.60832, 24.27211], [120.60901, 24.27201], [120.61, 24.27399], [120.61053, 24.275], [120.61117, 24.27618], [120.61189, 24.27742], [120.61242, 24.27861], [120.6131, 24.27984], [120.61348, 24.28061], [120.61365, 24.28099], [120.61365, 24.28136], [120.61332, 24.28658], [120.61339, 24.28685], [120.61361, 24.28708], [120.61459, 24.28805], [120.61341, 24.28957], [120.61266, 24.29053], [120.61224, 24.29098], [120.61199, 24.29116], [120.61113, 24.29159], [120.6102, 24.29176], [120.61056, 24.29268], [120.61103, 24.29374], [120.61187, 24.2958], [120.61192, 24.29609], [120.61218, 24.29631], [120.61271, 24.29613], [120.61312, 24.29611], [120.61342, 24.2961], [120.61365, 24.29631], [120.61388, 24.29623], [120.61405, 24.29631], [120.61421, 24.29649], [120.61473, 24.29678], [120.61489, 24.29719], [120.61506, 24.29828], [120.61525, 24.29885], [120.61537, 24.29918], [120.61542, 24.29961], [120.61484, 24.30012], [120.61447, 24.30029], [120.61415, 24.30074], [120.61384, 24.30137], [120.6137, 24.30152], [120.61351, 24.3018], [120.6133, 24.30193], [120.61311, 24.30222], [120.61249, 24.30288], [120.61187, 24.30355], [120.61181, 24.30373], [120.61206, 24.3039], [120.61221, 24.304], [120.61222, 24.30409], [120.61213, 24.30414], [120.61189, 24.30412], [120.61146, 24.30408], [120.61123, 24.30411], [120.61121, 24.30423], [120.61137, 24.30431], [120.61212, 24.30448], [120.61221, 24.30461], [120.6121, 24.30475], [120.61194, 24.30475], [120.61158, 24.30465], [120.61112, 24.30453], [120.61096, 24.30453], [120.61095, 24.30463], [120.61115, 24.30471], [120.61133, 24.30476], [120.61138, 24.30485], [120.61133, 24.30515], [120.61135, 24.3054], [120.61093, 24.30561], [120.61047, 24.30545], [120.61013, 24.30522], [120.60931, 24.30515], [120.60897, 24.30513], [120.60857, 24.30505], [120.60833, 24.30487], [120.60799, 24.30465], [120.60782, 24.30455], [120.60761, 24.30435], [120.60734, 24.3042], [120.60715, 24.30414], [120.60698, 24.30423], [120.60661, 24.30423], [120.60627, 24.30398], [120.60559, 24.30378], [120.60525, 24.30374], [120.60489, 24.30357], [120.60469, 24.30345], [120.60451, 24.30326], [120.60422, 24.30311], [120.60394, 24.30309], [120.60372, 24.30298], [120.60326, 24.30277], [120.60298, 24.30257], [120.60284, 24.30244], [120.60229, 24.30219], [120.60209, 24.30181], [120.60193, 24.30151], [120.60171, 24.30151], [120.60152, 24.30177], [120.60133, 24.30187], [120.60056, 24.30219], [120.60021, 24.30236], [120.60007, 24.30266], [120.60021, 24.30324], [120.59944, 24.30286], [120.59828, 24.30228], [120.59684, 24.30159], [120.59627, 24.30131], [120.59589, 24.30097], [120.59512, 24.30024], [120.59442, 24.29954], [120.59358, 24.29874], [120.59109, 24.29629], [120.58949, 24.29462], [120.58892, 24.29381], [120.58848, 24.29312], [120.58595, 24.28863], [120.58568, 24.28814], [120.58547, 24.28779], [120.585, 24.28696], [120.58468, 24.28642], [120.58343, 24.28426], [120.58265, 24.28309], [120.58221, 24.28263], [120.58146, 24.28212], [120.579, 24.28054], [120.57719, 24.2794], [120.57519, 24.27813], [120.57448, 24.27765], [120.57307, 24.27676], [120.57281, 24.2766], [120.57183, 24.27588], [120.57132, 24.2755], [120.57033, 24.27465], [120.56967, 24.27394], [120.56902, 24.27324], [120.56867, 24.2728], [120.56805, 24.27165], [120.56753, 24.27057], [120.56708, 24.27043], [120.56465, 24.2712], [120.56185, 24.27221], [120.55854, 24.27342], [120.55845, 24.27329], [120.55832, 24.27298], [120.55827, 24.27254], [120.55838, 24.27184], [120.55761, 24.27139], [120.55654, 24.27204], [120.55626, 24.27219], [120.55508, 24.27263], [120.55331, 24.27325], [120.5516, 24.27388], [120.55055, 24.27426], [120.54987, 24.2745], [120.54903, 24.27481], [120.54739, 24.2754], [120.5473, 24.27543], [120.54703, 24.27542], [120.54546, 24.27179], [120.54379, 24.26764], [120.53974, 24.25825], [120.53925, 24.25731], [120.53781, 24.25395], [120.53705, 24.25232], [120.53666, 24.2525], [120.53622, 24.25257], [120.53601, 24.25205], [120.53592, 24.25189], [120.5358, 24.25174], [120.53567, 24.25161], [120.53553, 24.2515], [120.53538, 24.25142], [120.53485, 24.25119], [120.53472, 24.25117], [120.5346, 24.25118], [120.5345, 24.25121], [120.53416, 24.2514], [120.53296, 24.25211], [120.53201, 24.25268], [120.53127, 24.25311], [120.53046, 24.2536], [120.53012, 24.25379], [120.52946, 24.2542], [120.52993, 24.25561], [120.53017, 24.25643], [120.53033, 24.25683], [120.52994, 24.25779], [120.52938, 24.25848], [120.5284, 24.25882], [120.52716, 24.25927], [120.52822, 24.26176], [120.52833, 24.26201], [120.52966, 24.26512], [120.52975, 24.26533], [120.53047, 24.26702], [120.5312, 24.26873], [120.53128, 24.26893], [120.53144, 24.2693], [120.53205, 24.27073], [120.53221, 24.2711], [120.5325, 24.27179], [120.53268, 24.27221], [120.53274, 24.27235], [120.53294, 24.27282], [120.53403, 24.27539], [120.53545, 24.27867], [120.53562, 24.27905], [120.53648, 24.28105], [120.53656, 24.28124], [120.53667, 24.28152], [120.53734, 24.28307], [120.53853, 24.2859], [120.53932, 24.2876], [120.53983, 24.28838], [120.54071, 24.28947], [120.54117, 24.28998], [120.54156, 24.29034], [120.54231, 24.29085], [120.54306, 24.29116], [120.54492, 24.29166], [120.54785, 24.29246], [120.55065, 24.29323], [120.55221, 24.29365], [120.55226, 24.29383], [120.55235, 24.29413], [120.55244, 24.29446], [120.55288, 24.29598], [120.55294, 24.29624], [120.55299, 24.29639], [120.55322, 24.29752], [120.55368, 24.2992], [120.55397, 24.30011], [120.55436, 24.30122], [120.5548, 24.30207], [120.55776, 24.30791], [120.55857, 24.30993], [120.55759, 24.3106], [120.55707, 24.31093], [120.55646, 24.31089], [120.55608, 24.31092], [120.55522, 24.31112], [120.55494, 24.31116], [120.55456, 24.31115], [120.55432, 24.31104], [120.55401, 24.31092], [120.55363, 24.31092], [120.55319, 24.31099], [120.55279, 24.31112], [120.55235, 24.31119], [120.55197, 24.31141], [120.55085, 24.31209], [120.55077, 24.31193], [120.55066, 24.31172], [120.55052, 24.31138], [120.55013, 24.31032]];
+    const ROUTE_9  = [[120.57297, 24.26551], [120.57344, 24.26671], [120.57443, 24.26637], [120.57592, 24.27014], [120.57752, 24.2696], [120.57796, 24.26945], [120.57901, 24.27225], [120.57985, 24.27174], [120.57944, 24.27083], [120.57903, 24.27098], [120.57667, 24.27228], [120.57466, 24.26718], [120.57434, 24.2664], [120.57562, 24.26598], [120.57519, 24.26485], [120.57641, 24.26457], [120.57813, 24.26723], [120.58105, 24.26815], [120.58201, 24.26963], [120.58128, 24.27161], [120.58275, 24.27333], [120.58424, 24.2735], [120.58373, 24.27287], [120.58128, 24.27161], [120.58201, 24.26963], [120.58092, 24.268], [120.57813, 24.26723], [120.57641, 24.26457], [120.57519, 24.26485], [120.57462, 24.26335], [120.57341, 24.26286], [120.57071, 24.26805], [120.56916, 24.26949], [120.55843, 24.27345], [120.55844, 24.27147], [120.55761, 24.27139], [120.55674, 24.27129], [120.55648, 24.27213], [120.54707, 24.27552], [120.53705, 24.25232], [120.53626, 24.25265], [120.5346, 24.25118], [120.53026, 24.25371], [120.52946, 24.2542], [120.53017, 24.25643], [120.52969, 24.25701], [120.53006, 24.25824], [120.52716, 24.25927], [120.53932, 24.2876], [120.54231, 24.29085], [120.55221, 24.29365], [120.55443, 24.30163], [120.55875, 24.3098], [120.55707, 24.31093], [120.55319, 24.31099], [120.55085, 24.31209], [120.55013, 24.31032]];
+
+    const STOPS = [
+      {
+        id: 's1', num: '01', name: '清水牙醫（行程起點）',
+        time: '09:00–10:00', addr: '臺中市清水區市區核心',
+        lng: 120.5730, lat: 24.2655, elev: 18, height3d: 42,
+        color: '#f59e0b', cat: 'morning', plans: ['full11', 'std9'],
+        img: './images/s1_station.jpg',
+        leg: '起點出發',
+        badges: [['固定行程', 'amber'], ['海拔 18m', 'cyan']],
+        desc: '晨間 09:00 先從容完成清水牙醫看診，避開週末海線車潮尖峰。看診結束後正好銜接 10:00 剛開門的巷弄老宅咖啡，為整趟山海慢遊拉開最舒服的序幕。',
+        tip: '看診完直接開車前往紫雲巖周邊停車（車程約 2 分鐘），接下來連續 3 站皆可輕鬆步行免移車。'
+      },
+      {
+        id: 's2', num: '02', name: '水錠咖啡 Suiding Coffee',
+        time: '10:10–11:15', addr: '臺中市清水區鰲峰路46巷7號',
+        lng: 120.5776, lat: 24.2698, elev: 22, height3d: 55,
+        color: '#f59e0b', cat: 'morning', plans: ['full11', 'std9'],
+        img: './images/s2_coffee.jpg',
+        leg: '駕車 0.86 km · ~2 分',
+        badges: [['10:00–17:00', 'emerald'], ['週一二休', 'rose'], ['需脫鞋穿襪', 'amber']],
+        desc: '隱身於鰲峰山腳靜謐巷弄的質感老宅咖啡館，溫潤木作與自然採光交織出緩慢流動的晨間氛圍。點一杯單品手沖或拿鐵配手作甜點，靜靜感受清水小鎮獨有的慢生活步調。',
+        tip: '入內需脫鞋並穿著襪子。建議停好車後散步進巷弄，喝完咖啡步行 5 分鐘即可直達清水紫雲巖。'
+      },
+      {
+        id: 's3', num: '03', name: '清水紫雲巖',
+        time: '11:20–11:40', addr: '臺中市清水區大街路206號',
+        lng: 120.5795, lat: 24.2711, elev: 28, height3d: 88,
+        color: '#f59e0b', cat: 'morning', plans: ['full11', 'std9'],
+        img: './images/s3_ziyunyan.jpg',
+        leg: '步行 5 分鐘（不移車）',
+        badges: [['清乾隆古廟', 'amber'], ['海線信仰中心', 'cyan'], ['免費參拜', 'emerald']],
+        desc: '建於清乾隆十五年（1750 年），是台中海線規模最宏偉的觀音廟，俗稱「觀音亭」。紅瓦飛簷與精緻石雕見證清水近三百年商港文化，殿前廣場更是眺望清水街景與感受微風的絕佳位置。',
+        tip: '依照您的專屬動線排在喝完咖啡之後，車停周邊不需移動，參拜完正門大樹下就是下一站阿婆粉圓！'
+      },
+      {
+        id: 's4', num: '04', name: '樹下阿婆粉圓',
+        time: '11:40–11:55', addr: '清水紫雲巖正門大樹下',
+        lng: 120.5791, lat: 24.2710, elev: 28, height3d: 40,
+        color: '#10b981', cat: 'food', plans: ['full11', 'std9'],
+        img: './images/s4_tapioca.jpg',
+        leg: '步行 1 分鐘即達',
+        badges: [['08:00–17:30', 'emerald'], ['銅板古早味', 'amber'], ['現金交易', 'cyan']],
+        desc: '紫雲巖正門大榕樹下飄香數十年的清水必吃古早味。晶瑩Ｑ彈的手工粉圓搭配粉粿、綠豆、梅子或愛玉，淋上微甜不膩的手炒糖水與細碎冰沙，坐在樹蔭下迎著微風品嚐最道地。',
+        tip: '建議點「綜合粉圓＋粉粿＋梅子」，清爽解膩又不會太飽，完美保留胃口給下一站清水牛肉麵。'
+      },
+      {
+        id: 's5', num: '05', name: '清水牛肉麵',
+        time: '12:05–12:55', addr: '臺中市清水區光華路157號',
+        lng: 120.5743, lat: 24.2673, elev: 20, height3d: 52,
+        color: '#10b981', cat: 'food', plans: ['full11', 'std9'],
+        img: './images/s5_beefnoodle.jpg',
+        leg: '駕車 0.90 km · ~2 分',
+        badges: [['10:00–20:30', 'emerald'], ['週三公休', 'rose'], ['在地老字號', 'amber']],
+        desc: '清水在地人激推的午間能量補給站！紅燒湯頭醇厚溫潤帶有淡淡中藥與牛骨香，牛肉塊燉煮至軟嫩入味卻不失嚼勁，搭配手切滷味小菜與酸菜，吃完整個人都暖了起來。',
+        tip: '建議 12:05 左右抵達避開正午排隊尖峰；用餐後步行 2 分鐘即可直達清水國小日式宿舍群。'
+      },
+      {
+        id: 's6', num: '06', name: '清水國小日式宿舍群',
+        time: '13:00–13:25', addr: '臺中市清水區光華路125號',
+        lng: 120.5726, lat: 24.2670, elev: 20, height3d: 64,
+        color: '#10b981', cat: 'morning', plans: ['full11'],
+        img: './images/s6_school.jpg',
+        leg: '步行 2 分鐘（0.19 km）',
+        badges: [['假日必加限定', 'amber'], ['全台唯一古蹟活化校舍', 'cyan'], ['免門票', 'emerald']],
+        desc: '建於昭和年間的歷史建築群，保留完整黑瓦木造雨淋板、紅磚拱廊與綠意盎然的百年大樹，是全台罕見至今仍在使用的古蹟校園。陽光斜灑在木廊道上，怎麼拍都充滿京都般的懷舊詩意。',
+        tip: '週六日 08:00–20:00 全天開放（平日須 16:00 後才開放校園）；若平日出遊請切換至「9 站精簡版」。'
+      },
+      {
+        id: 's7', num: '07', name: '鰲峰山運動公園',
+        time: '13:35–14:10', addr: '臺中市清水區鰲海路100號',
+        lng: 120.5835, lat: 24.2722, elev: 115, height3d: 145,
+        color: '#38bdf8', cat: 'hill', plans: ['full11', 'std9'],
+        img: './images/s7_aofeng.jpg',
+        leg: '上坡爬升 2.24 km · ~6 分',
+        badges: [['24H 開放', 'emerald'], ['海拔 115m', 'cyan'], ['180° 山海視野', 'amber']],
+        desc: '驅車沿鰲海路盤旋而上，正式進入大肚山台地迎風坡！從觀景平台與玉帶橋放眼望去，整個清水市區、台中港風車與台灣海峽水天一色盡收眼底，感受氣流沿山坡抬升的清新涼意。',
+        tip: '園區廣闊且有大片草坡與競合體驗設施，午後飯後散步 30 分鐘消化剛剛好。'
+      },
+      {
+        id: 's8', num: '08', name: '大楊油庫休憩公園',
+        time: '14:20–14:40', addr: '臺中市清水區鰲海路325號',
+        lng: 120.6115, lat: 24.2946, elev: 210, height3d: 210,
+        color: '#38bdf8', cat: 'hill', plans: ['full11'],
+        img: './images/s8_dayang.jpg',
+        leg: '台地高程爬升 6.14 km · ~15 分',
+        badges: [['全行程最高點 210m', 'cyan'], ['越戰美軍歷史遺址', 'amber'], ['選配順遊', 'emerald']],
+        desc: '1966 年越戰期間美軍興建的巨型航空燃油貯存槽，直徑 22 公尺、高約 16 公尺的斑駁鋼鐵圓柱矗立在翠綠山丘上，充滿粗獷工業美學與歷史張力。地處台地高處，風場強勁開闊。',
+        tip: '休憩公園全天免費開放拍照（油庫內部僅週六 10:00–12:00 開放）；旁邊大楊國小也有可愛彩繪可順看。'
+      },
+      {
+        id: 's9', num: '09', name: '臺中市港區藝術中心',
+        time: '14:55–15:35', addr: '臺中市清水區忠貞路21號',
+        lng: 120.5577, lat: 24.2707, elev: 15, height3d: 85,
+        color: '#f59e0b', cat: 'coast', plans: ['full11', 'std9'],
+        img: './images/s9_seaport.jpg',
+        leg: '下山俯衝平原 9.82 km · ~16 分',
+        badges: [['09:00–17:30', 'emerald'], ['週一休館', 'rose'], ['免門票閩南庭園', 'amber']],
+        desc: '以「院落空間」為核心設計的仿閩南式文化園區，小橋流水、迴廊水榭與大片戶外草坪交錯，展覽館常設高水準美術與陶藝特展，是午後避風歇腳、陶冶人文氣息的絕佳中繼站。',
+        tip: '備註：對面「清水眷村文化園區」自 2026/07/01 起主園區閉園整修，僅「海灣繪本館」與「診療所／言八」營業，過馬路順看即可。'
+      },
+      {
+        id: 's10', num: '10', name: '梧棲文化出張所',
+        time: '15:45–16:20', addr: '臺中市梧棲區梧棲路142號',
+        lng: 120.5299, lat: 24.2565, elev: 8, height3d: 72,
+        color: '#f59e0b', cat: 'coast', plans: ['full11', 'std9'],
+        img: './images/s10_wuqi.jpg',
+        leg: '往西南老街 5.20 km · ~8 分',
+        badges: [['1931 昭和古蹟', 'amber'], ['週二三休', 'rose'], ['04-2656-5658', 'cyan']],
+        desc: '原為日治時期「梧棲官吏派出所及宿舍群」，完整修復的日式木造警署、繪馬牆與靜謐庭園，讓人宛如一秒穿越回昭和海港小鎮。園內還能品嚐手工義式冰淇淋、租借浴衣拍美照。',
+        tip: '逛完後 16:20 準時發車往北直奔高美濕地（車程約 12 分鐘），剛好卡位夕陽黃金時間！'
+      },
+      {
+        id: 's11', num: '11', name: '高美濕地（夕陽終點）',
+        time: '16:35–17:40', addr: '臺中市清水區美堤街',
+        lng: 120.5502, lat: 24.3103, elev: 2, height3d: 130,
+        color: '#f97316', cat: 'coast', plans: ['full11', 'std9'],
+        img: './images/s11_gaomei.jpg',
+        leg: '直奔海岸線 8.49 km · ~12 分',
+        badges: [['冬季日落 ~17:10', 'amber'], ['海拔 2m 海風強', 'cyan'], ['台灣天空之鏡', 'emerald']],
+        desc: '整趟旅程最震撼的壓軸終章！綿延 691 公尺的木棧道深入雲林莞草與招潮蟹棲地，成排巨大白色風力發電機在橘紅晚霞中緩緩旋轉，夕陽餘暉倒映在退潮淺灘上，交織出台灣最壯闊的流體光影畫卷。',
+        tip: '海風邊界層陣風強勁，務必穿上防風外套；出發前請先確認木棧道當日潮汐開放時段。'
+      }
+    ];
+
+    let currentPlan = 'full11';
+    let currentCategory = 'all';
+    let currentRegime = 'coast';
+    let liveWeather = {
+      temp: 23.3, apparent: 27.5, humidity: 91,
+      wind: 14.5, gust: 22.0, dir: 35, // Default fallback updated by Open-Meteo
+      sunset: '17:09', sunrise: '06:28', code: 0
+    };
+
+    // =========================================================================
+    // 2. LIVE OPEN-METEO WEATHER FETCH (Qingshui & Gaomei)
+    // =========================================================================
+    const WMO_MAP = {
+      0: ['☀️', '晴朗無雲'], 1: ['🌤️', '大致晴朗'], 2: ['⛅', '多雲時晴'], 3: ['☁️', '多雲陰天'],
+      45: ['🌫️', '海霧輕籠'], 48: ['🌫️', '濃霧微涼'], 51: ['🌦️', '細雨微風'], 53: ['🌦️', '間歇毛雨'],
+      55: ['🌧️', '綿密小雨'], 61: ['🌧️', '小雨'], 63: ['🌧️', '中雨'], 65: ['🌧️', '大雨'],
+      80: ['🌦️', '局部陣雨'], 81: ['🌧️', '短暫陣雨'], 82: ['⛈️', '強陣雨'], 95: ['⛈️', '雷陣雨']
+    };
+    function dirToText(deg) {
+      const dirs = ['北風', '東北風', '東風', '東南風', '南風', '西南風', '西風', '西北風'];
+      return dirs[Math.round(((deg % 360) / 45)) % 8];
+    }
+
+    const FALLBACK_DAILY = {
+      time: ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14"],
+      weather_code: [1, 2, 81, 51, 2, 3, 2],
+      temperature_2m_max: [27.0, 26.2, 24.7, 24.4, 26.4, 25.4, 22.8],
+      temperature_2m_min: [21.5, 20.8, 19.0, 18.8, 19.6, 20.3, 17.5],
+      sunrise: ["2026-12-08T06:28","2026-12-09T06:29","2026-12-10T06:30","2026-12-11T06:30","2026-12-12T06:31","2026-12-13T06:31","2026-12-14T06:32"],
+      sunset: ["2026-12-08T17:09","2026-12-09T17:10","2026-12-10T17:10","2026-12-11T17:10","2026-12-12T17:10","2026-12-13T17:11","2026-12-14T17:11"],
+      wind_speed_10m_max: [15.1, 21.2, 24.3, 31.3, 28.3, 16.1, 37.8],
+      precipitation_probability_max: [20, 30, 65, 35, 14, 14, 25]
+    };
+
+    function renderWeatherUI(cur, daily) {
+      const [ico, cond] = WMO_MAP[cur.weather_code] || ['⛅', '海線多雲'];
+      liveWeather.temp = cur.temperature_2m;
+      liveWeather.apparent = cur.apparent_temperature;
+      liveWeather.humidity = cur.relative_humidity_2m;
+      liveWeather.wind = cur.wind_speed_10m;
+      liveWeather.gust = cur.wind_gusts_10m;
+      liveWeather.dir = cur.wind_direction_10m;
+      liveWeather.sunset = (daily.sunset[0] || 'T17:10').split('T')[1];
+      liveWeather.sunrise = (daily.sunrise[0] || 'T06:28').split('T')[1];
+
+      document.getElementById('wx-temp').textContent = `${liveWeather.temp.toFixed(1)}°C`;
+      document.getElementById('wx-cond').textContent = `${ico} ${cond}`;
+      document.getElementById('wx-apparent').textContent = `體感 ${liveWeather.apparent.toFixed(1)}°C · 濕度 ${liveWeather.humidity}%`;
+      document.getElementById('wx-wind').textContent = `${liveWeather.wind.toFixed(1)} km/h`;
+      document.getElementById('wx-gust').textContent = `${liveWeather.gust.toFixed(1)} km/h`;
+      document.getElementById('wx-dir').textContent = `${Math.round(liveWeather.dir)}° ${dirToText(liveWeather.dir)}`;
+      document.getElementById('wx-arrow').style.transform = `rotate(${liveWeather.dir}deg)`;
+      document.getElementById('wx-sunset').textContent = liveWeather.sunset;
+      document.getElementById('wx-sunrise').textContent = `日出 ${liveWeather.sunrise}`;
+
+      // 7-day grid
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      const fg = document.getElementById('forecast-grid');
+      fg.innerHTML = '';
+      daily.time.forEach((dtStr, i) => {
+        const d = new Date(dtStr + 'T00:00:00+08:00');
+        const wd = d.getDay();
+        const isWknd = wd === 0 || wd === 6;
+        const [dIco] = WMO_MAP[daily.weather_code[i]] || ['⛅'];
+        const mmdd = dtStr.slice(5).replace('-', '/');
+        const el = document.createElement('div');
+        el.className = 'fc-day' + (isWknd ? ' weekend' : '');
+        el.innerHTML = `
+          <div class="fc-date">${mmdd} (${weekdays[wd]})${isWknd ? ' ★' : ''}</div>
+          <div class="fc-ico">${dIco}</div>
+          <div class="fc-temp">${Math.round(daily.temperature_2m_min[i])}°–${Math.round(daily.temperature_2m_max[i])}°</div>
+          <div class="fc-meta">💧${daily.precipitation_probability_max[i]}% · 💨${Math.round(daily.wind_speed_10m_max[i])}k</div>
+        `;
+        fg.appendChild(el);
+      });
+
+      setFluidRegime(currentRegime);
+    }
+
+    async function loadLiveWeather() {
+      // Render instant baseline first
+      renderWeatherUI({
+        temperature_2m: 23.3, apparent_temperature: 26.2, relative_humidity_2m: 82,
+        weather_code: 1, wind_speed_10m: 14.2, wind_gusts_10m: 22.8, wind_direction_10m: 38
+      }, FALLBACK_DAILY);
+
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=24.310&longitude=120.550&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,wind_speed_10m_max,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        document.getElementById('wx-live-tag').textContent = 'LIVE 即時氣象 · 清水／高美濕地';
+        renderWeatherUI(data.current, data.daily);
+      } catch (e) {
+        document.getElementById('wx-live-tag').textContent = '氣象基準模型 · 清水／高美濕地';
+      }
+    }
+
+    // =========================================================================
+    // 3. FLUID DYNAMICS ENGINE (Fullscreen + Interactive Wind Tunnel Canvas)
+    // =========================================================================
+    const REGIMES = {
+      city: {
+        label: '🏙️ 模式：清水市區微風層流 (18m)',
+        re: 'Re 流場強度：低速平穩層流',
+        title: '🏙️ 清水市區｜微風層流舒適穿搭',
+        tempDelta: 0.4, windMult: 0.7,
+        desc: '上午於水錠咖啡、紫雲巖與清水牛肉麵一帶，建築街廓有效阻擋海風，氣流呈溫和平穩的層流狀態，體感最為溫暖舒適。',
+        tags: ['👕 透氣長袖或薄針織', '🧦 必穿襪子（水錠咖啡脫鞋）', '👟 好走平底鞋（紫雲巖步行圈）'],
+        speed: 1.05, curl: 0.9, colors: ['rgba(245,158,11,', 'rgba(16,185,129,', 'rgba(253,230,138,']
+      },
+      hill: {
+        label: '⛰️ 模式：大肚山地形抬升流 (210m)',
+        re: 'Re 流場強度：中高速地形加速流',
+        title: '⛰️ 鰲峰山・大楊油庫｜高地抬升風穿搭',
+        tempDelta: -1.4, windMult: 1.5,
+        desc: '氣流沿大肚山西側陡坡爬升產生地形加速效應（Orographic Lift），海拔每升 100m 氣溫降約 0.65°C，加上開闊平台陣風，體感瞬間涼爽許多。',
+        tags: ['🧥 輕量防風夾克', '🧢 附繩帽或避免戴易飛帽', '📷 腳架注意防陣風'],
+        speed: 1.95, curl: 1.65, colors: ['rgba(56,189,248,', 'rgba(245,158,11,', 'rgba(125,211,252,']
+      },
+      coast: {
+        label: '🌅 模式：高美濕地海陸邊界層 (2m)',
+        re: 'Re 流場強度：強勁海風邊界亂流',
+        title: '🌅 高美濕地｜海風邊界層防風穿搭',
+        tempDelta: -0.6, windMult: 2.2,
+        desc: '台灣海峽開闊海岸毫無地形遮蔽，日落前氣溫驟降且東北季風伴隨強勁陣風，海風會快速帶走體表熱量（對流散熱效應）。',
+        tags: ['🧥 防風連帽外套必備', '🧣 輕薄圍巾／頸套', '🕶️ 防風偏光墨鏡', '🧤 怕冷可備薄手套'],
+        speed: 2.75, curl: 2.3, colors: ['rgba(249,115,22,', 'rgba(56,189,248,', 'rgba(251,191,36,']
+      }
+    };
+
+    function setFluidRegime(key) {
+      currentRegime = key;
+      const r = REGIMES[key];
+      ['city', 'hill', 'coast'].forEach(k => {
+        const b = document.getElementById('reg-' + k);
+        if (b) b.classList.toggle('active', k === key);
+      });
+      const t = liveWeather.temp + r.tempDelta;
+      const w = Math.max(4, liveWeather.wind * r.windMult);
+      const feel = t - (w * 0.14);
+      document.getElementById('tunnel-regime-label').textContent = r.label;
+      document.getElementById('tunnel-re-label').textContent = r.re;
+      document.getElementById('tunnel-vel-label').textContent = `向量 ${Math.round(liveWeather.dir)}° · 等效風速 ${w.toFixed(1)} km/h`;
+      document.getElementById('outfit-title').textContent = r.title;
+      document.getElementById('outfit-temp').textContent = `${t.toFixed(1)}°C`;
+      document.getElementById('outfit-feel').textContent = `${feel.toFixed(1)}°C`;
+      document.getElementById('outfit-windx').textContent = `${r.windMult.toFixed(1)}× (${w.toFixed(0)} km/h)`;
+      document.getElementById('outfit-desc').textContent = r.desc;
+      document.getElementById('outfit-tags').innerHTML = r.tags.map(tg => `<span class="outfit-tag">${tg}</span>`).join('');
+    }
+
+    // Background Fullscreen Curl-Noise Fluid Canvas
+    (function initBgFluid() {
+      const canvas = document.getElementById('fluid-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, particles = [];
+      const COUNT = window.innerWidth < 768 ? 55 : 115;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < COUNT; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          life: Math.random() * 180 + 60,
+          cIdx: i % 3,
+          w: Math.random() * 1.6 + 0.7
+        });
+      }
+
+      let t = 0;
+      function frame() {
+        t += 0.0045;
+        const reg = REGIMES[currentRegime];
+        const baseAngle = ((liveWeather.dir - 90) * Math.PI) / 180;
+        ctx.fillStyle = 'rgba(7, 9, 15, 0.09)';
+        ctx.fillRect(0, 0, W, H);
+
+        for (let p of particles) {
+          const nx = p.x * 0.0022;
+          const ny = p.y * 0.0022;
+          const curl = Math.sin(nx * 2.1 + t) * Math.cos(ny * 2.1 - t * 0.8) * reg.curl;
+          const angle = baseAngle + curl * 0.85;
+          const vx = Math.cos(angle) * reg.speed * 1.1;
+          const vy = Math.sin(angle) * reg.speed * 1.1;
+
+          const px = p.x, py = p.y;
+          p.x += vx; p.y += vy; p.life--;
+
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(p.x, p.y);
+          ctx.strokeStyle = reg.colors[p.cIdx] + '0.32)';
+          ctx.lineWidth = p.w;
+          ctx.stroke();
+
+          if (p.life <= 0 || p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) {
+            p.x = Math.random() * W;
+            p.y = Math.random() * H;
+            p.life = Math.random() * 160 + 80;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    // Interactive Wind Tunnel Lab Canvas (responds to pointer velocity with vortex shedding!)
+    (function initWindTunnel() {
+      const wrap = document.getElementById('tunnel-wrap');
+      const canvas = document.getElementById('tunnel-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 600, H = 290;
+      const pointer = { x: -999, y: -999, vx: 0, vy: 0, active: false };
+      const PCOUNT = 220;
+      let pts = [];
+
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        W = canvas.width = Math.max(300, Math.floor(rect.width));
+        H = canvas.height = Math.max(260, Math.floor(rect.height));
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < PCOUNT; i++) {
+        pts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: 0, vy: 0,
+          cIdx: i % 3,
+          age: Math.random() * 120
+        });
+      }
+
+      function onMove(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = clientX - rect.left;
+        const ny = clientY - rect.top;
+        pointer.vx = (nx - pointer.x) * 0.45;
+        pointer.vy = (ny - pointer.y) * 0.45;
+        pointer.x = nx; pointer.y = ny; pointer.active = true;
+      }
+      canvas.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      canvas.addEventListener('mouseleave', () => { pointer.active = false; });
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      let tt = 0;
+      function draw() {
+        tt += 0.014;
+        const reg = REGIMES[currentRegime];
+        ctx.fillStyle = 'rgba(7, 10, 18, 0.14)';
+        ctx.fillRect(0, 0, W, H);
+
+        // Draw subtle coastal terrain silhouette at bottom (Dadu Terrace -> Gaomei Coast)
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(0, H * 0.78);
+        ctx.bezierCurveTo(W * 0.25, H * 0.72, W * 0.42, H * 0.42, W * 0.56, H * 0.36);
+        ctx.bezierCurveTo(W * 0.72, H * 0.34, W * 0.80, H * 0.84, W, H * 0.88);
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
+        ctx.fill();
+
+        for (let p of pts) {
+          const px = p.x, py = p.y;
+          // Aerodynamic flow over virtual Dadu ridge
+          const ridgeLift = Math.exp(-Math.pow((p.x - W * 0.52) / (W * 0.18), 2)) * -1.35 * (currentRegime === 'hill' ? 1.5 : 0.7);
+          const wave = Math.sin(p.y * 0.025 + tt * 1.4) * 0.45 * reg.curl;
+          let ax = reg.speed * 1.55;
+          let ay = ridgeLift + wave;
+
+          // Pointer vortex perturbation
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 11000 && d2 > 4) {
+              const force = (1 - d2 / 11000) * 3.8;
+              // Tangential swirl + pointer drag
+              const dist = Math.sqrt(d2);
+              ax += (-dy / dist) * force + pointer.vx * 0.25;
+              ay += (dx / dist) * force + pointer.vy * 0.25;
+            }
+          }
+
+          p.vx = p.vx * 0.82 + ax * 0.18;
+          p.vy = p.vy * 0.82 + ay * 0.18;
+          p.x += p.vx; p.y += p.vy; p.age++;
+
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(p.x, p.y);
+          ctx.strokeStyle = reg.colors[p.cIdx] + '0.78)';
+          ctx.lineWidth = 1.65;
+          ctx.stroke();
+
+          if (p.x > W + 8 || p.y < -12 || p.y > H + 12 || p.age > 170) {
+            p.x = -4;
+            p.y = Math.random() * H * 0.92;
+            p.vx = reg.speed; p.vy = 0; p.age = 0;
+          }
+        }
+        pointer.vx *= 0.85; pointer.vy *= 0.85;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // =========================================================================
+    // 4. MAPLIBRE GL JS 3D ROUTE MAP (Track B + Fluid Animated Route Pulse)
+    // =========================================================================
+    let map;
+    let markers = [];
+    let activePopup = null;
+    let isSat = false;
+    let flyTimer = null;
+
+    const DARK_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+    const SAT_TILES  = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+
+    function getActiveStops() {
+      return STOPS.filter(s => s.plans.includes(currentPlan));
+    }
+
+    function initMap() {
+      map = new maplibregl.Map({
+        container: 'map',
+        style: {
+          version: 8,
+          sources: {
+            base: { type: 'raster', tiles: [DARK_TILES], tileSize: 256, attribution: '© Esri · OSRM' }
+          },
+          layers: [{ id: 'base-layer', type: 'raster', source: 'base' }]
+        },
+        center: [120.573, 24.279],
+        zoom: 12.1,
+        pitch: 52,
+        bearing: -16,
+        antialias: true
+      });
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+
+      map.on('load', () => {
+        setupMapLayers();
+        renderMarkers();
+        fitOverview();
+        updateMarkerLabelDensity();
+        animateRouteFlow();
+      });
+      map.on('zoom', updateMarkerLabelDensity);
+    }
+
+    function buildLandmarkPolygons(stops) {
+      return {
+        type: 'FeatureCollection',
+        features: stops.map(s => {
+          const r = 0.00055;
+          return {
+            type: 'Feature',
+            properties: { id: s.id, height: s.height3d * 2.2, color: s.color },
+            geometry: {
+              type: 'Polygon',
+              coordinates: [[
+                [s.lng - r, s.lat - r],
+                [s.lng + r, s.lat - r],
+                [s.lng + r, s.lat + r],
+                [s.lng - r, s.lat + r],
+                [s.lng - r, s.lat - r]
+              ]]
+            }
+          };
+        })
+      };
+    }
+
+    function setupMapLayers() {
+      const coords = currentPlan === 'full11' ? ROUTE_11 : ROUTE_9;
+      map.addSource('route', {
+        type: 'geojson',
+        data: { type: 'Feature', geometry: { type: 'LineString', coordinates: coords } }
+      });
+      map.addLayer({
+        id: 'route-halo', type: 'line', source: 'route',
+        paint: { 'line-color': '#f59e0b', 'line-width': 11, 'line-opacity': 0.24, 'line-blur': 6 }
+      });
+      map.addLayer({
+        id: 'route-core', type: 'line', source: 'route',
+        paint: { 'line-color': '#fbbf24', 'line-width': 4, 'line-opacity': 0.92 }
+      });
+      map.addLayer({
+        id: 'route-flow', type: 'line', source: 'route',
+        paint: { 'line-color': '#38bdf8', 'line-width': 3.5, 'line-dasharray': [0, 4, 3], 'line-opacity': 0.9 }
+      });
+
+      map.addSource('landmarks', {
+        type: 'geojson',
+        data: buildLandmarkPolygons(getActiveStops())
+      });
+      map.addLayer({
+        id: 'landmark-3d', type: 'fill-extrusion', source: 'landmarks',
+        paint: {
+          'fill-extrusion-color': ['get', 'color'],
+          'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': 0,
+          'fill-extrusion-opacity': 0.82
+        }
+      });
+    }
+
+    // Fluid aerodynamic dash pulse along the 3D route
+    function animateRouteFlow() {
+      const dashSeq = [
+        [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1],
+        [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5],
+        [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]
+      ];
+      let step = 0;
+      setInterval(() => {
+        if (map && map.isStyleLoaded() && map.getLayer('route-flow')) {
+          step = (step + 1) % dashSeq.length;
+          map.setPaintProperty('route-flow', 'line-dasharray', dashSeq[step]);
+        }
+      }, 95);
+    }
+
+    function renderMarkers() {
+      markers.forEach(m => m.remove());
+      markers = [];
+      getActiveStops().forEach(s => {
+        const el = document.createElement('div');
+        el.className = 'marker-pin';
+        el.dataset.id = s.id;
+        el.innerHTML = `<div class="marker-dot" style="background:${s.color};">${s.num}</div><div class="marker-label">${s.name}</div>`;
+        el.addEventListener('click', () => focusStop(s.id));
+        const mk = new maplibregl.Marker({ element: el, anchor: 'left' }).setLngLat([s.lng, s.lat]).addTo(map);
+        markers.push(mk);
+      });
+      updateMarkerLabelDensity();
+    }
+
+    function updateMarkerLabelDensity() {
+      if (!map) return;
+      const z = map.getZoom();
+      const denseIds = new Set(['s1', 's2', 's3', 's4', 's5', 's6']);
+      document.querySelectorAll('.marker-pin').forEach(el => {
+        if (denseIds.has(el.dataset.id) && z < 13.4) {
+          el.classList.add('compact-hide');
+        } else {
+          el.classList.remove('compact-hide');
+        }
+      });
+    }
+
+    function fitOverview() {
+      if (!map) return;
+      const stops = getActiveStops();
+      const bounds = new maplibregl.LngLatBounds();
+      stops.forEach(s => bounds.extend([s.lng, s.lat]));
+      map.fitBounds(bounds, {
+        padding: { top: 85, bottom: 115, left: 65, right: 65 },
+        pitch: 50, bearing: -16, duration: 1050
+      });
+    }
+
+    function focusStop(id, scrollToMap = false) {
+      const s = STOPS.find(x => x.id === id);
+      if (!s || !map) return;
+      if (scrollToMap) {
+        document.getElementById('map-3d').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      document.querySelectorAll('.marker-pin').forEach(el => el.classList.toggle('active', el.dataset.id === id));
+      map.flyTo({ center: [s.lng, s.lat], zoom: 14.8, pitch: 58, bearing: -18, duration: 1150 });
+      if (activePopup) activePopup.remove();
+      activePopup = new maplibregl.Popup({ offset: 18, closeButton: true })
+        .setLngLat([s.lng, s.lat])
+        .setHTML(`
+          <div style="font-weight:900;font-size:14px;color:#fde68a;">#${s.num} ${s.name}</div>
+          <div style="font-size:11.5px;color:#38bdf8;margin:2px 0 6px;">${s.time} · 海拔 ${s.elev}m</div>
+          <div style="font-size:12px;color:#e2e8f0;line-height:1.5;">${s.tip}</div>
+        `)
+        .addTo(map);
+    }
+
+    function toggleBasemap() {
+      if (!map) return;
+      isSat = !isSat;
+      const btn = document.getElementById('btn-sat');
+      btn.classList.toggle('active', isSat);
+      btn.textContent = isSat ? '🌑 暗黑底圖' : '🛰️ 衛星實景';
+      map.getSource('base').setTiles([isSat ? SAT_TILES : DARK_TILES]);
+    }
+
+    function toggleFlythrough() {
+      const btn = document.getElementById('btn-fly');
+      if (flyTimer) {
+        clearInterval(flyTimer);
+        flyTimer = null;
+        btn.classList.remove('active');
+        btn.textContent = '▶ 3D 飛行導覽';
+        return;
+      }
+      const stops = getActiveStops();
+      let idx = 0;
+      btn.classList.add('active');
+      btn.textContent = '⏹ 停止導覽';
+      focusStop(stops[0].id);
+      flyTimer = setInterval(() => {
+        idx++;
+        if (idx >= stops.length) {
+          clearInterval(flyTimer); flyTimer = null;
+          btn.classList.remove('active'); btn.textContent = '▶ 3D 飛行導覽';
+          fitOverview();
+          return;
+        }
+        focusStop(stops[idx].id);
+      }, 2800);
+    }
+
+    function startFlythroughFromHero() {
+      document.getElementById('map-3d').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!flyTimer) setTimeout(toggleFlythrough, 550);
+    }
+
+    // =========================================================================
+    // 5. ELEVATION PROFILE SVG & ILLUSTRATED TRAVELOGUE RENDERER
+    // =========================================================================
+    function renderElevationSVG() {
+      const stops = getActiveStops();
+      const svg = document.getElementById('elev-svg');
+      const W = 1000, H = 54, padX = 28, padTop = 10, padBot = 16;
+      const maxE = 230;
+      const pts = stops.map((s, i) => {
+        const x = padX + (i / (stops.length - 1)) * (W - padX * 2);
+        const y = H - padBot - (s.elev / maxE) * (H - padTop - padBot);
+        return { x, y, s };
+      });
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${H - padBot} L ${pts[0].x.toFixed(1)} ${H - padBot} Z`;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#elevGrad)"/>
+        <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+        ${pts.map(p => `
+          <g style="cursor:pointer;" onclick="focusStop('${p.s.id}')">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.8" fill="${p.s.color}" stroke="#090d16" stroke-width="1.5"/>
+            <text x="${p.x.toFixed(1)}" y="${H - 2}" fill="#cbd5e1" font-size="10.5" font-weight="800" text-anchor="middle">${p.s.num}</text>
+          </g>
+        `).join('')}
+      `;
+      document.getElementById('elev-summary').textContent = currentPlan === 'full11'
+        ? '平地 18m → 鰲峰山 115m → 大楊油庫 210m → 高美濕地 2m'
+        : '平地 18m → 鰲峰山 115m → 梧棲 8m → 高美濕地 2m';
+    }
+
+    function renderItineraryCards() {
+      const grid = document.getElementById('itinerary-grid');
+      const activeStops = getActiveStops();
+      grid.innerHTML = activeStops.map(s => {
+        const show = currentCategory === 'all' || s.cat === currentCategory;
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.addr)}`;
+        return `
+          <article class="story-card${show ? '' : ' hidden-stop'}" data-cat="${s.cat}">
+            <div class="story-img-wrap">
+              <img src="${s.img}" alt="${s.name}" />
+              <div class="story-img-grad"></div>
+              <span class="story-num">STOP ${s.num} · ${s.leg}</span>
+              <span class="story-time">🕒 ${s.time}</span>
+              <div class="story-img-title">
+                <h3>${s.name}</h3>
+                <div class="sub-addr">📍 ${s.addr}</div>
+              </div>
+            </div>
+            <div class="story-body">
+              <div class="story-badges">
+                ${s.badges.map(([txt, cls]) => `<span class="badge ${cls}">${txt}</span>`).join('')}
+              </div>
+              <p class="story-text">${s.desc}</p>
+              <div class="story-tip">💡 <strong>動線與體驗重點：</strong>${s.tip}</div>
+              <div class="story-actions">
+                <button class="story-btn fly" onclick="focusStop('${s.id}', true)">📍 3D 地圖飛往此站</button>
+                <a class="story-btn gmap" href="${gmapUrl}" target="_blank" rel="noopener">🧭 Google Maps 導航</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderItineraryCards();
+    }
+
+    function switchPlan(plan) {
+      currentPlan = plan;
+      ['full11', 'std9'].forEach(p => {
+        const nb = document.getElementById('nav-btn-' + p);
+        const mb = document.getElementById('map-btn-' + p);
+        if (nb) nb.classList.toggle('active', p === plan);
+        if (mb) mb.classList.toggle('active', p === plan);
+      });
+      document.getElementById('kpi-stops').textContent = plan === 'full11' ? '11 站' : '9 站';
+      document.getElementById('kpi-plan-lbl').textContent = plan === 'full11' ? '假日完全版' : '平日精簡版';
+      document.getElementById('kpi-dist').textContent = plan === 'full11' ? '34.5 km' : '22.5 km';
+      document.getElementById('kpi-drive').textContent = plan === 'full11' ? '~63 分' : '~40 分';
+
+      if (map && map.isStyleLoaded()) {
+        const coords = plan === 'full11' ? ROUTE_11 : ROUTE_9;
+        map.getSource('route').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords } });
+        map.getSource('landmarks').setData(buildLandmarkPolygons(getActiveStops()));
+        renderMarkers();
+        fitOverview();
+      }
+      renderElevationSVG();
+      renderItineraryCards();
+    }
+
+    // =========================================================================
+    // 6. PERSISTENT CHECKLIST
+    // =========================================================================
+    function initChecklist() {
+      const STORAGE_KEY = 'qingshui_checklist_v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+      const inputs = document.querySelectorAll('#check-list input[type="checkbox"]');
+
+      function updateProgress() {
+        let done = 0;
+        inputs.forEach(inp => {
+          const item = inp.closest('.check-item');
+          item.classList.toggle('done', inp.checked);
+          if (inp.checked) done++;
+        });
+        document.getElementById('check-count').textContent = `${done} / ${inputs.length} 完成`;
+        document.getElementById('check-progress').style.width = `${(done / inputs.length) * 100}%`;
+      }
+
+      inputs.forEach(inp => {
+        inp.checked = !!saved[inp.dataset.id];
+        inp.addEventListener('change', () => {
+          saved[inp.dataset.id] = inp.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      renderElevationSVG();
+      renderItineraryCards();
+      initChecklist();
+      loadLiveWeather();
+    });
+  </script>
+</body>
+</html>
